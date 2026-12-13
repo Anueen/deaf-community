@@ -5,12 +5,16 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "npm run validate && vite build && node scripts/generate-seo.mjs",
+    "build": "npm run validate && vite build && npm run build:ssr && npm run prerender && node scripts/generate-seo.mjs",
     "lint": "oxlint",
     "preview": "vite preview",
-    "validate": "node scripts/validate-data.mjs"
+    "validate": "node scripts/validate-data.mjs",
+    "build:ssr": "vite build --ssr src/entry-server.jsx --outDir dist-ssr",
+    "test:ssr": "npm run build:ssr && node scripts/test-ssr.mjs",
+    "prerender": "node scripts/prerender.mjs"
   },
   "dependencies": {
+    "@fontsource-variable/plus-jakarta-sans": "^5.3.1",
     "@tailwindcss/vite": "^4.3.5",
     "flag-icons": "^7.8.0",
     "gsap": "^3.15.1",

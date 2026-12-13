@@ -48,3 +48,8 @@ test-results/
 # Windows
 Thumbs.db
 Desktop.ini
+
+# SSR generated files
+dist-ssr/
+ssr-debug.html
+*.bak

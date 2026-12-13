@@ -225,7 +225,7 @@ function HeroSection() {
                                     Different languages. Equal voices.
                                 </p>
 
-                                <p className="mt-1 text-xs text-slate-500">
+                                <p className="mt-1 text-xs text-slate-600">
                                     Connecting people beyond borders.
                                 </p>
                             </div>
@@ -436,7 +436,7 @@ function HeroSection() {
                             Explore sign languages
                         </p>
 
-                        <p className="mt-2 text-sm text-slate-500">
+                        <p className="mt-2 text-sm text-slate-600">
                             Different signs. Endless connections.
                         </p>
                     </div>
@@ -489,5 +489,6 @@ function HeroSection() {
 }
 
 export default HeroSection
+
 
 
