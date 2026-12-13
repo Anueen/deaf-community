@@ -1,4 +1,4 @@
-
+﻿
 import { useEffect, useRef } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import {
@@ -20,7 +20,7 @@ import { languages } from '../data/languages'
 import { languageDetails } from '../data/languageDetails'
 import LearningResources from '../components/explore/LearningResources'
 import NotFound from './NotFound'
-
+import SEO from '../components/seo/SEO'
 gsap.registerPlugin(ScrollTrigger)
 
 const learningSteps = [
@@ -55,7 +55,7 @@ function LanguageDetails() {
     const details = languageDetails[slug]
 
     useEffect(() => {
-        window.scrollTo(0, 0)
+        
 
         if (!language || !details) return
 
@@ -93,12 +93,17 @@ function LanguageDetails() {
             ref={pageRef}
             className="bg-[#f8f7fc] px-5 py-10 sm:px-8 lg:py-16"
         >
+            <SEO
+                title={`${language.name} (${language.code})`}
+                description={language.description}
+                path={`/explore/${language.slug}`}
+            />
             <div className="mx-auto max-w-7xl">
 
                 {/* Back Button */}
                 <Link
                     to="/explore"
-                    className="group inline-flex items-center gap-2 text-sm font-semibold text-violet-700 hover:text-violet-900"
+                    className="group inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-violet-700 hover:text-violet-900"
                 >
                     <HiOutlineArrowLeft
                         size={20}
@@ -328,3 +333,4 @@ function LanguageDetails() {
 }
 
 export default LanguageDetails
+

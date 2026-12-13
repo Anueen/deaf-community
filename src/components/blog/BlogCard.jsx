@@ -1,4 +1,4 @@
-
+﻿
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 
@@ -38,7 +38,7 @@ function BlogCard({ blog }) {
                     />
                 ) : (
                     <div className="flex h-full items-center justify-center text-violet-400">
-                        <HiOutlineBookOpen size={56} />
+                        <HiOutlineBookOpen aria-hidden="true" size={56} />
                     </div>
                 )}
 
@@ -67,7 +67,7 @@ function BlogCard({ blog }) {
 
                     <div className="flex items-center gap-2 text-xs font-medium text-slate-500">
 
-                        <HiOutlineBookOpen size={17} />
+                        <HiOutlineBookOpen aria-hidden="true" size={17} />
 
                         {blog.author}
 
@@ -76,13 +76,11 @@ function BlogCard({ blog }) {
                     <div className="mt-5 flex items-center justify-between gap-3 border-t border-slate-100 pt-4">
 
                         <span className="text-sm font-bold text-violet-700">
-                            <Link to={`/blog/${blog.slug}`}>
-                                Read article
-                            </Link>            </span>
+                            Read article            </span>
 
                         <div className="flex h-9 w-9 items-center justify-center rounded-full bg-violet-50 text-violet-600 transition-colors group-hover:bg-violet-600 group-hover:text-white">
 
-                            <HiOutlineArrowUpRight size={18} />
+                            <HiOutlineArrowUpRight aria-hidden="true" size={18} />
 
                         </div>
 
@@ -97,3 +95,5 @@ function BlogCard({ blog }) {
 }
 
 export default BlogCard
+
+

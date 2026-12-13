@@ -1,5 +1,6 @@
-
-import { useState, useEffect } from 'react'
+﻿
+import { useState, useEffect, useSyncExternalStore } from 'react'
+import { siteConfig } from '../../data/siteConfig'
 import {
   FaWhatsapp,
   FaTelegramPlane,
@@ -11,11 +12,33 @@ import {
   HiOutlineCheck,
 } from 'react-icons/hi2'
 
+function subscribe(callback) {
+  window.addEventListener('popstate', callback)
+  return () => window.removeEventListener('popstate', callback)
+}
+
+function getBrowserUrl() {
+  return window.location.href
+}
+
+function getServerUrl() {
+  return ''
+}
+
 function BlogShare({ blog }) {
   const [message, setMessage] = useState('')
   const [copied, setCopied] = useState(false)
 
-  const url = window.location.href
+  const baseUrl = siteConfig.url.replace(/\/+$/, '')
+  const browserUrl = useSyncExternalStore(
+    subscribe,
+    getBrowserUrl,
+    getServerUrl
+  )
+
+  const url = baseUrl
+    ? `${baseUrl}/blog/${blog.slug}`
+    : browserUrl
 
   const shareText = `${blog.title}\n${url}`
 
@@ -94,7 +117,7 @@ function BlogShare({ blog }) {
             aria-label="Share on WhatsApp"
             className={`${buttonStyle} text-green-600 hover:bg-green-50`}
           >
-            <FaWhatsapp size={21} />
+            <FaWhatsapp aria-hidden="true" size={21} />
           </a>
 
           <a
@@ -104,7 +127,7 @@ function BlogShare({ blog }) {
             aria-label="Share on Telegram"
             className={`${buttonStyle} text-sky-600 hover:bg-sky-50`}
           >
-            <FaTelegramPlane size={20} />
+            <FaTelegramPlane aria-hidden="true" size={20} />
           </a>
 
           <button
@@ -114,9 +137,9 @@ function BlogShare({ blog }) {
             className={`${buttonStyle} text-violet-700 hover:bg-violet-50`}
           >
             {copied ? (
-              <HiOutlineCheck size={22} />
+              <HiOutlineCheck aria-hidden="true" size={22} />
             ) : (
-              <HiOutlineLink size={22} />
+              <HiOutlineLink aria-hidden="true" size={22} />
             )}
           </button>
 
@@ -126,7 +149,7 @@ function BlogShare({ blog }) {
             aria-label="Share article"
             className={`${buttonStyle} text-slate-600 hover:bg-slate-100`}
           >
-            <HiOutlineShare size={22} />
+            <HiOutlineShare aria-hidden="true" size={22} />
           </button>
 
         </div>
@@ -145,3 +168,6 @@ function BlogShare({ blog }) {
 }
 
 export default BlogShare
+
+
+

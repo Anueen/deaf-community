@@ -1,4 +1,4 @@
-
+﻿
 import { useState } from 'react'
 import {
     HiOutlineArrowUpRight,
@@ -30,13 +30,13 @@ function FeaturedBlog({ blog }) {
                             />
                         ) : (
                             <div className="absolute inset-0 flex items-center justify-center text-violet-400">
-                                <HiOutlineBookOpen size={80} />
+                                <HiOutlineBookOpen aria-hidden="true" size={80} />
                             </div>
                         )}
 
                         <div className="absolute left-5 top-5 inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-xs font-bold text-violet-700 shadow-sm">
 
-                            <HiOutlineSparkles size={18} />
+                            <HiOutlineSparkles aria-hidden="true" size={18} />
 
                             Featured story
 
@@ -63,7 +63,7 @@ function FeaturedBlog({ blog }) {
                         <div className="mt-7 flex items-center gap-3">
 
                             <div className="flex h-11 w-11 items-center justify-center rounded-full bg-violet-100 text-violet-700">
-                                <HiOutlineBookOpen size={22} />
+                                <HiOutlineBookOpen aria-hidden="true" size={22} />
                             </div>
 
                             <div>
@@ -89,7 +89,7 @@ function FeaturedBlog({ blog }) {
 
                                 Read featured article
 
-                                <HiOutlineArrowUpRight size={18} />
+                                <HiOutlineArrowUpRight aria-hidden="true" size={18} />
 
                             </Link>
 
@@ -106,3 +106,4 @@ function FeaturedBlog({ blog }) {
 }
 
 export default FeaturedBlog
+

@@ -1,4 +1,4 @@
-
+﻿
 import { useEffect, useRef } from 'react'
 
 import gsap from 'gsap'
@@ -10,14 +10,14 @@ import MissionVision from '../components/about/MissionVision'
 import CommunityValues from '../components/about/CommunityValues'
 import TeamSection from '../components/about/TeamSection'
 import AboutJoin from '../components/about/AboutJoin'
-
+import SEO from '../components/seo/SEO'
 gsap.registerPlugin(ScrollTrigger)
 
 function About() {
   const pageRef = useRef(null)
 
   useEffect(() => {
-    window.scrollTo(0, 0)
+    
 
     const ctx = gsap.context(() => {
       if (
@@ -50,6 +50,13 @@ function About() {
 
   return (
     <div ref={pageRef}>
+      <SEO
+        title="About Us"
+        description="Learn about Deaf Community, our mission, vision, community values and the people connecting Deaf communities across the world."
+        path="/about"
+        image="/images/about-community.webp"
+      />
+
       <AboutHero />
       <OurStory />
       <MissionVision />
@@ -61,3 +68,4 @@ function About() {
 }
 
 export default About
+

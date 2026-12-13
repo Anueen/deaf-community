@@ -1,4 +1,4 @@
-
+﻿
 import { useEffect, useRef } from 'react'
 import {
   FaDiscord,
@@ -12,15 +12,8 @@ import {
 } from 'react-icons/hi2'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-
+import { communityLinks } from '../../data/communityLinks'
 gsap.registerPlugin(ScrollTrigger)
-
-// Replace these with your actual community invitation links
-const communityLinks = {
-  discord: '',
-  telegram: '',
-  whatsapp: '',
-}
 
 const platforms = [
   {
@@ -124,7 +117,7 @@ function CommunitySection() {
         <div className="mt-12 grid gap-5 lg:grid-cols-2">
 
           {/* Featured Discord Card */}
-          <div className="community-fade relative isolate flex min-h-96 flex-col justify-between overflow-hidden rounded-[32px] bg-[#5865F2] p-7 text-white sm:p-10 lg:row-span-2">
+          <div className="community-fade relative isolate flex min-h-96 flex-col justify-between overflow-hidden rounded-[32px] bg-[#4752C4] p-7 text-white sm:p-10 lg:row-span-2">
 
             {/* Decorative Background */}
             <FaDiscord
@@ -158,7 +151,7 @@ function CommunitySection() {
             {/* Discord Content */}
             <div className="mt-12">
 
-              <p className="text-sm font-semibold uppercase tracking-widest text-white/90">
+              <p className="text-sm font-semibold uppercase tracking-widest text-white">
                 Discord
               </p>
 
@@ -166,7 +159,7 @@ function CommunitySection() {
                 Find your people on Discord.
               </h3>
 
-              <p className="mt-5 max-w-md text-base leading-relaxed text-white/90">
+              <p className="mt-5 max-w-md text-base leading-relaxed text-white">
                 Join conversations, meet new friends,
                 exchange sign languages and connect
                 with our global community.
@@ -245,7 +238,7 @@ function CommunitySection() {
                         href={platform.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className={`mt-5 inline-flex items-center gap-2 rounded-md text-sm font-bold focus-visible:outline-2 focus-visible:outline-offset-4 ${platform.textColor}`}
+                        className={`mt-5 inline-flex min-h-11 items-center gap-2 rounded-md text-sm font-bold focus-visible:outline-2 focus-visible:outline-offset-4 ${platform.textColor}`}
                       >
                         {platform.button}
 
@@ -292,3 +285,4 @@ function CommunitySection() {
 }
 
 export default CommunitySection
+

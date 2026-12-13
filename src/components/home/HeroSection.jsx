@@ -1,4 +1,4 @@
-
+﻿
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { FaDiscord } from 'react-icons/fa'
@@ -9,12 +9,13 @@ import {
     HiOutlineUserGroup,
 } from 'react-icons/hi2'
 import gsap from 'gsap'
+import { communityLinks } from '../../data/communityLinks'
 
 const languages = [
-    { flag: 'us', name: 'ASL', fullName: 'American Sign Language' },
-    { flag: 'in', name: 'ISL', fullName: 'Indian Sign Language' },
-    { flag: 'ph', name: 'FSL', fullName: 'Filipino Sign Language' },
-    { flag: 'jp', name: 'JSL', fullName: 'Japanese Sign Language' },
+    { flag: 'us', name: 'ASL', fullName: 'American Sign Language', slug: 'american-sign-language' },
+    { flag: 'in', name: 'ISL', fullName: 'Indian Sign Language', slug: 'indian-sign-language' },
+    { flag: 'ph', name: 'FSL', fullName: 'Filipino Sign Language', slug: 'filipino-sign-language' },
+    { flag: 'jp', name: 'JSL', fullName: 'Japanese Sign Language', slug: 'japanese-sign-language' },
 ]
 
 function HeroSection() {
@@ -113,7 +114,7 @@ function HeroSection() {
               gap-2 rounded-full border border-violet-200
               bg-violet-100/70 px-4 py-2"
                         >
-                            <HiOutlineGlobeAlt
+                            <HiOutlineGlobeAlt aria-hidden="true"
                                 size={18}
                                 className="text-violet-600"
                             />
@@ -179,33 +180,30 @@ function HeroSection() {
                             >
                                 Start Exploring
 
-                                <HiOutlineArrowUpRight
+                                <HiOutlineArrowUpRight aria-hidden="true"
                                     size={18}
                                     className="transition-transform
-                  group-hover:-translate-y-0.5
-                  group-hover:translate-x-0.5"
+                  motion-safe:group-hover:-translate-y-0.5
+                  motion-safe:group-hover:translate-x-0.5"
                                 />
                             </Link>
 
-                            <a
-                                href="https://discord.com/"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="inline-flex items-center
-                justify-center gap-3 rounded-full
-                border border-slate-200 bg-white
-                px-6 py-4 text-sm font-semibold
-                text-slate-900 transition-colors
-                hover:border-violet-300
-                hover:text-violet-600"
-                            >
-                                <FaDiscord
-                                    size={22}
-                                    className="text-[#5865F2]"
-                                />
-
-                                Join Discord
-                            </a>
+                            {communityLinks.discord ? (
+                                <a
+                                    href={communityLinks.discord}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="inline-flex items-center justify-center gap-3 rounded-full bg-[#4752C4] px-7 py-4 text-sm font-bold text-white transition-colors hover:bg-[#4752C4]"
+                                >
+                                    <FaDiscord aria-hidden="true" size={22} />
+                                    Join Discord
+                                </a>
+                            ) : (
+                                <span className="inline-flex items-center justify-center gap-3 rounded-full bg-violet-100 px-7 py-4 text-sm font-bold text-violet-700">
+                                    <FaDiscord aria-hidden="true" size={22} />
+                                    Discord coming soon
+                                </span>
+                            )}
                         </div>
 
                         {/* Community Message */}
@@ -219,7 +217,7 @@ function HeroSection() {
                 rounded-full bg-violet-100
                 text-violet-600"
                             >
-                                <HiOutlineUserGroup size={23} />
+                                <HiOutlineUserGroup aria-hidden="true" size={23} />
                             </div>
 
                             <div>
@@ -236,27 +234,27 @@ function HeroSection() {
                     </div>
 
                     {/* Right Bento Grid */}
-                    <div className="grid grid-cols-2 gap-4">
+                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
 
                         {/* Main Community Image */}
                         <div
                             className="hero-image group relative
-              col-span-2 aspect-[4/3] lg:aspect-[16/10] overflow-hidden
+              col-span-full aspect-[4/3] lg:aspect-[16/10] overflow-hidden
               rounded-[32px] bg-violet-100
               shadow-xl shadow-violet-900/10"
                         >
                             {!imageError ? (
                                 <img
-                                    src="/images/hero-community.png"
+                                    src="/images/hero-community.webp"
                                     alt="Deaf community members communicating
                   together using sign language"
                                     width={1200}
                                     height={900}
-                                    fetchPriority="high"
+                                    loading="eager" fetchPriority="high"
                                     onError={() => setImageError(true)}
                                     className="h-full w-full object-cover object-top
                   transition-transform duration-700
-                  group-hover:scale-105
+                  motion-safe:group-hover:scale-105
                   motion-reduce:transform-none"
                                 />
                             ) : (
@@ -266,7 +264,7 @@ function HeroSection() {
                   bg-gradient-to-br from-violet-200
                   to-purple-100 text-violet-600"
                                 >
-                                    <HiOutlineHandRaised size={90} />
+                                    <HiOutlineHandRaised aria-hidden="true" size={90} />
 
                                     <p className="text-xl font-bold">
                                         One global community
@@ -296,7 +294,7 @@ function HeroSection() {
                   rounded-xl bg-violet-100
                   text-violet-600"
                                 >
-                                    <HiOutlineHandRaised size={25} />
+                                    <HiOutlineHandRaised aria-hidden="true" size={25} />
                                 </div>
 
                                 <div>
@@ -330,15 +328,15 @@ function HeroSection() {
                   rounded-2xl bg-white
                   text-violet-600"
                                 >
-                                    <HiOutlineHandRaised size={27} />
+                                    <HiOutlineHandRaised aria-hidden="true" size={27} />
                                 </div>
 
-                                <HiOutlineArrowUpRight
+                                <HiOutlineArrowUpRight aria-hidden="true"
                                     size={20}
                                     className="text-violet-600
                   transition-transform
-                  group-hover:-translate-y-1
-                  group-hover:translate-x-1"
+                  motion-safe:group-hover:-translate-y-1
+                  motion-safe:group-hover:translate-x-1"
                                 />
                             </div>
 
@@ -358,7 +356,7 @@ function HeroSection() {
                                     className="mt-3 text-xs font-medium
                   text-violet-700"
                                 >
-                                    ASL · ISL · FSL · JSL
+                                    ASL &middot; ISL &middot; FSL &middot; JSL
                                 </p>
                             </div>
                         </Link>
@@ -390,15 +388,15 @@ function HeroSection() {
                   rounded-2xl bg-white/10
                   text-violet-300"
                                 >
-                                    <HiOutlineGlobeAlt size={28} />
+                                    <HiOutlineGlobeAlt aria-hidden="true" size={28} />
                                 </div>
 
-                                <HiOutlineArrowUpRight
+                                <HiOutlineArrowUpRight aria-hidden="true"
                                     size={20}
                                     className="text-violet-300
                   transition-transform
-                  group-hover:-translate-y-1
-                  group-hover:translate-x-1"
+                  motion-safe:group-hover:-translate-y-1
+                  motion-safe:group-hover:translate-x-1"
                                 />
                             </div>
 
@@ -452,7 +450,7 @@ function HeroSection() {
                                 key={language.name}
                                 title={language.fullName}
                                 aria-label={language.fullName}
-                                to="/explore"
+                                to={`/explore/${language.slug}`}
                                 className="hero-language flex items-center
                 gap-2 rounded-full border border-slate-200
                 bg-white px-5 py-3 text-sm font-semibold
@@ -480,7 +478,7 @@ function HeroSection() {
                         >
                             View all
 
-                            <HiOutlineArrowUpRight size={16} />
+                            <HiOutlineArrowUpRight aria-hidden="true" size={16} />
                         </Link>
                     </div>
                 </div>
@@ -491,3 +489,5 @@ function HeroSection() {
 }
 
 export default HeroSection
+
+

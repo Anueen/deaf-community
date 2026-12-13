@@ -1,4 +1,4 @@
-
+﻿
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
@@ -82,7 +82,7 @@ function AboutSection() {
 
             {!imageError ? (
               <img
-                src="/images/about-community.jpg"
+                src="/images/about-community.webp"
                 alt="Community members sharing a conversation in sign language"
                 width={1000}
                 height={1000}
@@ -240,3 +240,4 @@ function AboutSection() {
 }
 
 export default AboutSection
+

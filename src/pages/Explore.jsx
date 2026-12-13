@@ -1,4 +1,4 @@
-
+﻿
 import { useState, useEffect, useRef } from 'react'
 import {
   HiOutlineMagnifyingGlass,
@@ -7,7 +7,7 @@ import {
 
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-
+import SEO from '../components/seo/SEO'
 import ExploreHero from '../components/explore/ExploreHero'
 import LanguageFilter from '../components/explore/LanguageFilter'
 import LanguageCard from '../components/explore/LanguageCard'
@@ -39,6 +39,7 @@ function Explore() {
 
   // Reset filters
   function resetFilters() {
+    document.getElementById('language-search')?.focus()
     setSearch('')
     setRegion('All')
   }
@@ -71,6 +72,11 @@ function Explore() {
 
   return (
     <>
+      <SEO
+        title="Explore Sign Languages"
+        description="Discover American, Indian, Filipino, Japanese, British and Australian sign languages. Explore Deaf cultures and learning resources."
+        path="/explore"
+      />
       <ExploreHero />
 
       <section
@@ -108,10 +114,10 @@ function Explore() {
               <button
                 type="button"
                 onClick={resetFilters}
-                className="inline-flex cursor-pointer items-center gap-2 text-sm font-semibold text-violet-700 hover:text-violet-900"
+                className="inline-flex min-h-11 cursor-pointer items-center gap-2 text-sm font-semibold text-violet-700 hover:text-violet-900"
               >
 
-                <HiOutlineArrowPath size={18} />
+                <HiOutlineArrowPath size={18} aria-hidden="true" />
 
                 Reset filters
 
@@ -154,9 +160,9 @@ function Explore() {
 
                 </div>
 
-                <h3 className="mt-6 text-2xl font-extrabold text-slate-950">
+                <h2 className="mt-6 text-2xl font-extrabold text-slate-950">
                   No languages found
-                </h3>
+                </h2>
 
                 <p className="mt-3 text-sm text-slate-600 sm:text-base">
                   Try another search or select a different region.
@@ -168,7 +174,7 @@ function Explore() {
                   className="mt-6 inline-flex cursor-pointer items-center gap-2 rounded-full bg-violet-600 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-violet-700"
                 >
 
-                  <HiOutlineArrowPath size={18} />
+                  <HiOutlineArrowPath size={18} aria-hidden="true" />
 
                   Clear filters
 
@@ -189,3 +195,4 @@ function Explore() {
 }
 
 export default Explore
+

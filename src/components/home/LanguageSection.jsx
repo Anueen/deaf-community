@@ -1,4 +1,4 @@
-
+﻿
 import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import {
@@ -14,28 +14,28 @@ gsap.registerPlugin(ScrollTrigger)
 
 const languages = [
     {
-        code: 'ASL',
+        code: 'ASL', slug: 'american-sign-language',
         name: 'American Sign Language',
         country: 'United States',
         flag: 'us',
         color: 'bg-violet-100 text-violet-700',
     },
     {
-        code: 'ISL',
+        code: 'ISL', slug: 'indian-sign-language',
         name: 'Indian Sign Language',
         country: 'India',
         flag: 'in',
         color: 'bg-orange-100 text-orange-700',
     },
     {
-        code: 'FSL',
+        code: 'FSL', slug: 'filipino-sign-language',
         name: 'Filipino Sign Language',
         country: 'Philippines',
         flag: 'ph',
         color: 'bg-blue-100 text-blue-700',
     },
     {
-        code: 'JSL',
+        code: 'JSL', slug: 'japanese-sign-language',
         name: 'Japanese Sign Language',
         country: 'Japan',
         flag: 'jp',
@@ -149,9 +149,9 @@ function LanguageSection() {
                     {languages.map((language) => (
                         <Link
                             key={language.code}
-                            to="/explore"
+                            to={`/explore/${language.slug}`}
                             aria-label={`Explore ${language.name}`}
-                            className="language-card group flex flex-col rounded-[28px] border border-slate-200 bg-white p-4 transition-all duration-300 hover:border-violet-300 hover:shadow-xl hover:shadow-violet-900/5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet-600"
+                            className="language-card group flex flex-col rounded-[28px] border border-slate-200 bg-white p-4 transition-[border-color,box-shadow] duration-300 hover:border-violet-300 hover:shadow-xl hover:shadow-violet-900/5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet-600"
                         >
 
                             {/* Colored Card */}
@@ -174,7 +174,7 @@ function LanguageSection() {
                                         <HiOutlineArrowUpRight
                                             size={18}
                                             aria-hidden="true"
-                                            className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                                            className="transition-transform duration-300 motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5"
                                         />
 
                                     </div>
@@ -219,7 +219,7 @@ function LanguageSection() {
                                         <HiOutlineArrowRight
                                             size={18}
                                             aria-hidden="true"
-                                            className="shrink-0 transition-transform duration-300 group-hover:translate-x-1"
+                                            className="shrink-0 transition-transform duration-300 motion-safe:group-hover:translate-x-1"
                                         />
 
                                     </div>
@@ -245,7 +245,7 @@ function LanguageSection() {
                         <HiOutlineArrowUpRight
                             size={18}
                             aria-hidden="true"
-                            className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                            className="transition-transform duration-300 motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5"
                         />
 
                     </Link>
@@ -258,3 +258,4 @@ function LanguageSection() {
 }
 
 export default LanguageSection
+

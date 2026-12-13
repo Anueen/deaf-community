@@ -1,4 +1,4 @@
-
+﻿
 import { useState } from 'react'
 import {
   HiOutlineUser,
@@ -79,6 +79,11 @@ function TeamCard({ member }) {
 }
 
 function TeamSection() {
+  const publishedTeam = team.filter(
+    (member) =>
+      member.name?.trim() &&
+      member.name.trim().toLowerCase() !== 'member name'
+  )
   return (
     <section className="bg-[#f8f7fc] px-5 py-16 sm:px-8 lg:py-24">
 
@@ -118,11 +123,11 @@ function TeamSection() {
         </div>
 
         {/* Team Members */}
-        {team.length > 0 ? (
+        {publishedTeam.length > 0 ? (
 
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
 
-            {team.map((member) => (
+            {publishedTeam.map((member) => (
               <TeamCard
                 key={member.id}
                 member={member}
@@ -179,3 +184,4 @@ function TeamSection() {
 }
 
 export default TeamSection
+

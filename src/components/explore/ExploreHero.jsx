@@ -1,4 +1,4 @@
-
+﻿
 import { useEffect, useRef } from 'react'
 import {
   HiOutlineGlobeAlt,
@@ -29,7 +29,7 @@ function ExploreHero() {
 
   return (
     <section
-      ref={heroRef}
+      ref={heroRef} aria-labelledby="explore-heading"
       className="relative isolate overflow-hidden bg-[#f8f7fc] px-5 py-16 sm:px-8 md:py-24"
     >
 
@@ -67,7 +67,7 @@ function ExploreHero() {
         </div>
 
         {/* Main Heading */}
-        <h1 className="mt-6 text-4xl font-extrabold leading-[1.15] tracking-tight text-slate-950 sm:text-5xl md:text-6xl lg:text-7xl">
+        <h1 id="explore-heading" className="mt-6 text-4xl font-extrabold leading-[1.15] tracking-tight text-slate-950 sm:text-5xl md:text-6xl lg:text-7xl">
 
           A world of languages.
 
@@ -106,3 +106,4 @@ function ExploreHero() {
 }
 
 export default ExploreHero
+

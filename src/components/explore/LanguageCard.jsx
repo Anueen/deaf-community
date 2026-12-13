@@ -1,4 +1,4 @@
-
+﻿
 import { Link } from 'react-router-dom'
 import {
   HiOutlineMapPin,
@@ -47,9 +47,9 @@ function LanguageCard({ language }) {
       {/* Language Information */}
       <div className="flex flex-1 flex-col px-2 pb-2 pt-5">
 
-        <h3 className="text-xl font-extrabold leading-tight text-slate-950 group-hover:text-violet-700">
+        <h2 className="text-xl font-extrabold leading-tight text-slate-950 group-hover:text-violet-700">
           {language.name}
-        </h3>
+        </h2>
 
         <div className="mt-3 flex items-center gap-2 text-sm text-slate-500">
 
@@ -98,3 +98,4 @@ function LanguageCard({ language }) {
 }
 
 export default LanguageCard
+

@@ -1,4 +1,4 @@
-
+﻿
 import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import {
@@ -14,7 +14,7 @@ import {
 
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-
+import { communityLinks } from '../data/communityLinks'
 gsap.registerPlugin(ScrollTrigger)
 
 const links = [
@@ -27,20 +27,22 @@ const links = [
 const socials = [
     {
         name: 'Discord',
-        url: 'https://discord.com/',
         icon: FaDiscord,
+        url: communityLinks.discord,
     },
     {
         name: 'Telegram',
-        url: 'https://telegram.org/',
         icon: FaTelegramPlane,
+        url: communityLinks.telegram,
     },
     {
         name: 'WhatsApp',
-        url: 'https://whatsapp.com/',
         icon: FaWhatsapp,
+        url: communityLinks.whatsapp,
     },
-]
+].filter((social) => social.url)
+
+const currentYear = new Date().getFullYear()
 
 function Footer() {
     const footerRef = useRef(null)
@@ -53,30 +55,25 @@ function Footer() {
                 ).matches
             ) return
 
-            gsap.from('.footer-reveal', {
-                y: 35,
-                opacity: 0,
-                duration: 0.8,
-                stagger: 0.12,
-                ease: 'power3.out',
-                scrollTrigger: {
-                    trigger: footerRef.current,
-                    start: 'top 90%',
-                    once: true,
-                },
-            })
-
-            gsap.from('.footer-title', {
-                y: 40,
-                opacity: 0,
-                duration: 1,
-                ease: 'power3.out',
-                scrollTrigger: {
-                    trigger: '.footer-title',
-                    start: 'top 95%',
-                    once: true,
-                },
-            })
+            gsap.utils
+                .toArray('.footer-reveal, .footer-title')
+                .forEach((element) => {
+                    gsap.fromTo(
+                        element,
+                        { opacity: 0 },
+                        {
+                            opacity: 1,
+                            duration: 0.6,
+                            ease: 'power2.out',
+                            clearProps: 'opacity',
+                            scrollTrigger: {
+                                trigger: element,
+                                start: 'top 95%',
+                                once: true,
+                            },
+                        }
+                    )
+                })
         }, footerRef)
 
         return () => ctx.revert()
@@ -87,6 +84,8 @@ function Footer() {
             '(prefers-reduced-motion: reduce)'
         ).matches
 
+        document.getElementById('main-content')?.focus({ preventScroll: true })
+
         window.scrollTo({
             top: 0,
             behavior: reducedMotion ? 'instant' : 'smooth',
@@ -96,81 +95,15 @@ function Footer() {
     return (
         <footer
             ref={footerRef}
-            className="mt-20 w-full overflow-hidden bg-[#11101e] text-white"
+            className="w-full overflow-hidden bg-[#11101e] text-white"
         >
             <div className="mx-auto max-w-7xl px-6 py-10 md:px-12 md:py-10">
 
-                {/* Community CTA */}
-                <div
-                    className="footer-reveal relative overflow-hidden
-          rounded-[28px] border border-white/10
-          bg-gradient-to-br from-violet-950
-          via-[#242039] to-[#171526]
-          p-7 md:p-12"
-                >
-                    {/* Background decoration */}
-                    <div
-                        aria-hidden="true"
-                        className="pointer-events-none absolute
-            -right-20 -top-20 h-72 w-72 rounded-full
-            bg-violet-500/20 blur-[100px]"
-                    />
-
-                    <div className="relative flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
-
-                        <div className="max-w-xl">
-                            <span
-                                className="text-xs font-semibold uppercase
-                tracking-[0.2em] text-violet-300"
-                            >
-                                A community without barriers
-                            </span>
-
-                            <h2
-                                className="mt-4 text-3xl font-bold
-                leading-tight tracking-tight
-                md:text-5xl"
-                            >
-                                Different signs.
-                                <span className="block text-violet-300">
-                                    One community.
-                                </span>
-                            </h2>
-
-                            <p className="mt-5 leading-relaxed text-slate-300">
-                                Connect, learn and grow with Deaf people
-                                around the world.
-                            </p>
-                        </div>
-
-                        <a
-                            href={socials[0].url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="group flex w-fit items-center
-              justify-center gap-3 rounded-full
-              bg-violet-600 px-6 py-4 font-semibold
-              transition-colors duration-300
-              hover:bg-violet-500"
-                        >
-                            <FaDiscord size={24} />
-                            Join our Discord
-
-                            <HiOutlineArrowUpRight
-                                size={18}
-                                className="transition-transform duration-300
-                group-hover:-translate-y-1
-                group-hover:translate-x-1"
-                            />
-                        </a>
-
-                    </div>
-                </div>
 
                 {/* Main Footer */}
                 <div
-                    className="grid grid-cols-2 gap-10 py-14
-          lg:grid-cols-[2fr_1fr_1fr]"
+                    className="grid grid-cols-2 gap-8 py-8
+                    lg:grid-cols-[2fr_1fr_1fr] lg:gap-10"
                 >
 
                     {/* Brand */}
@@ -185,7 +118,7 @@ function Footer() {
                 justify-center rounded-2xl
                 bg-violet-500/15 text-violet-300"
                             >
-                                <HiOutlineHandRaised size={27} />
+                                <HiOutlineHandRaised size={27} aria-hidden="true" />
                             </div>
 
                             <span className="text-xl font-extrabold tracking-tight">
@@ -222,7 +155,7 @@ function Footer() {
                   hover:border-violet-500
                   hover:bg-violet-600 hover:text-white"
                                 >
-                                    <Icon size={20} />
+                                    <Icon size={20} aria-hidden="true" />
                                 </a>
                             ))}
                         </div>
@@ -271,7 +204,7 @@ function Footer() {
                                     {social.name}
 
                                     <HiOutlineArrowUpRight
-                                        size={13}
+                                        size={13} aria-hidden="true"
                                         className="transition-transform
                     group-hover:-translate-y-0.5
                     group-hover:translate-x-0.5"
@@ -314,7 +247,7 @@ function Footer() {
           justify-between gap-5 pt-8 md:flex-row"
                 >
                     <p className="text-center text-xs text-slate-300">
-                        © {new Date().getFullYear()} Deaf Community.
+                        Â© {currentYear} Deaf Community.
                         All rights reserved.
                     </p>
 
@@ -335,13 +268,13 @@ function Footer() {
               transition-colors group-hover:bg-violet-600
               group-hover:text-white"
                         >
-                            <HiOutlineArrowUp size={18} />
+                            <HiOutlineArrowUp size={18} aria-hidden="true" />
                         </span>
                     </button>
                 </div>
 
                 <p className="mt-8 text-center text-xs text-violet-300/80">
-                    Made with ♡ for the global Deaf community.
+                    Made with â™¡ for the global Deaf community.
                 </p>
 
             </div>
@@ -350,3 +283,4 @@ function Footer() {
 }
 
 export default Footer
+

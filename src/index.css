@@ -1,34 +1,168 @@
+﻿
+/* ========================================
+   GOOGLE FONT
+======================================== */
+
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+/* ========================================
+   TAILWIND CSS V4
+======================================== */
 
 @import "tailwindcss";
 
+/* ========================================
+   GLOBAL THEME
+======================================== */
+
 :root {
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  color: #0f172a;
-  background-color: #f8f7fc;
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: #0f172a;
+    background-color: #f8f7fc;
+
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
 }
+
+/* ========================================
+   GLOBAL RESET
+======================================== */
 
 html,
 body,
 #root {
-  margin: 0;
-  padding: 0;
-  width: 100%;
-  min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100vh;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-padding-top: 100px;
 }
 
 body {
-  min-width: 320px;
+    min-width: 0;
 }
 
-* {
-  box-sizing: border-box;
+/* ========================================
+   IMAGES AND MEDIA
+======================================== */
+
+img,
+video {
+    max-width: 100%;
 }
+
+/* ========================================
+   INTERACTIVE ELEMENTS
+======================================== */
+
+button,
+a {
+    -webkit-tap-highlight-color: rgba(124, 58, 237, 0.15);
+}
+
+button:not(:disabled) {
+    cursor: pointer;
+}
+
+button:disabled {
+    cursor: not-allowed;
+}
+
+/* ========================================
+   TEXT SELECTION
+======================================== */
 
 ::selection {
-  background: #ddd6fe;
-  color: #5b21b6;
-} 
+    background-color: #ddd6fe;
+    color: #4c1d95;
+}
+
+/* ========================================
+   KEYBOARD ACCESSIBILITY
+======================================== */
+
+:focus-visible {
+    outline: 2px solid #7c3aed;
+    outline-offset: 4px;
+}
+
+/* ========================================
+   SKIP TO MAIN CONTENT
+======================================== */
+
+#main-content {
+    scroll-margin-top: 16px;
+}
+
+/* ========================================
+   REDUCED MOTION ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto !important;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+
+/* ========================================
+   GSAP KEYBOARD ACCESSIBILITY
+======================================== */
+
+.hero-reveal:focus-within,
+.hero-card:focus-within,
+.hero-language:focus-within,
+.language-card:focus-within,
+.language-button:focus-within,
+.about-fade:focus-within,
+.community-fade:focus-within,
+.blog-fade:focus-within,
+.join-fade:focus-within,
+.footer-reveal:focus-within {
+    opacity: 1 !important;
+    transform: none !important;
+}
+
+/* EXPLORE KEYBOARD ACCESSIBILITY */
+
+.explore-card:focus-within,
+.detail-fade:focus-within {
+    opacity: 1 !important;
+    transform: none !important;
+}
+
+/* BLOG KEYBOARD ACCESSIBILITY */
+
+.blog-card:focus-within,
+.blog-fade:focus-within,
+.article-fade:focus-within {
+    opacity: 1 !important;
+    transform: none !important;
+}
+
+/* NOT FOUND KEYBOARD ACCESSIBILITY */
+
+.not-found-fade:focus-within {
+    opacity: 1 !important;
+    transform: none !important;
+}

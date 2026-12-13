@@ -1,4 +1,4 @@
-
+﻿
 import { useState, useEffect, useRef } from 'react'
 import {
   HiOutlineMagnifyingGlass,
@@ -14,7 +14,7 @@ import BlogFilter from '../components/blog/BlogFilter'
 import BlogCard from '../components/blog/BlogCard'
 
 import { blogs } from '../data/blogs'
-
+import SEO from '../components/seo/SEO'
 gsap.registerPlugin(ScrollTrigger)
 
 function Blog() {
@@ -47,6 +47,7 @@ function Blog() {
 
   // Reset filters
   function resetFilters() {
+    document.getElementById('blog-search')?.focus()
     setSearch('')
     setCategory('All')
   }
@@ -110,7 +111,11 @@ function Blog() {
 
   return (
     <div ref={pageRef}>
-
+      <SEO
+        title="Blog"
+        description="Explore stories about Deaf culture, sign languages, accessibility and global community connections."
+        path="/blog"
+      />
       {/* Blog Hero */}
       <BlogHero />
 
@@ -175,10 +180,10 @@ function Blog() {
               <button
                 type="button"
                 onClick={resetFilters}
-                className="inline-flex cursor-pointer items-center gap-2 text-sm font-semibold text-violet-700 hover:text-violet-900"
+                className="inline-flex min-h-11 items-center cursor-pointer gap-2 text-sm font-semibold text-violet-700 hover:text-violet-900"
               >
 
-                <HiOutlineArrowPath size={18} />
+                <HiOutlineArrowPath aria-hidden="true" size={18} />
 
                 Reset filters
 
@@ -233,7 +238,7 @@ function Blog() {
                   className="mt-6 inline-flex cursor-pointer items-center gap-2 rounded-full bg-violet-600 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-violet-700"
                 >
 
-                  <HiOutlineArrowPath size={18} />
+                  <HiOutlineArrowPath aria-hidden="true" size={18} />
 
                   Clear filters
 
@@ -254,3 +259,5 @@ function Blog() {
 }
 
 export default Blog
+
+

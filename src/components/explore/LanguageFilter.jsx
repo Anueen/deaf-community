@@ -1,4 +1,4 @@
-
+﻿
 import {
   HiOutlineMagnifyingGlass,
   HiOutlineXMark,
@@ -26,24 +26,24 @@ function LanguageFilter({
         />
 
         <input
-          type="search"
+          id="language-search" type="search"
           value={search}
           onChange={(event) =>
             setSearch(event.target.value)
           }
           placeholder="Search language or country..."
           aria-label="Search sign languages"
-          className="w-full rounded-2xl border border-slate-200 bg-[#f8f7fc] py-4 pl-14 pr-14 text-sm text-slate-900 outline-none transition-colors placeholder:text-slate-400 focus:border-violet-500 focus:ring-2 focus:ring-violet-100 sm:text-base [&::-webkit-search-cancel-button]:hidden"
+          className="w-full rounded-2xl border border-slate-200 bg-[#f8f7fc] py-4 pl-14 pr-14 text-sm text-slate-900 outline-none transition-colors placeholder:text-slate-600 focus:border-violet-500 focus:ring-2 focus:ring-violet-600 sm:text-base [&::-webkit-search-cancel-button]:hidden"
         />
 
         {search && (
           <button
             type="button"
-            onClick={() => setSearch('')}
+            onClick={() => { document.getElementById('language-search')?.focus(); setSearch('') }}
             aria-label="Clear search"
-            className="absolute right-4 top-1/2 flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full text-slate-500 transition-colors hover:bg-violet-100 hover:text-violet-700"
+            className="absolute right-4 top-1/2 flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full text-slate-500 transition-colors hover:bg-violet-100 hover:text-violet-700"
           >
-            <HiOutlineXMark size={22} />
+            <HiOutlineXMark size={22} aria-hidden="true" />
           </button>
         )}
 
@@ -77,7 +77,7 @@ function LanguageFilter({
             type="button"
             aria-pressed={region === item}
             onClick={() => setRegion(item)}
-            className={`cursor-pointer rounded-full border px-5 py-2.5 text-xs font-semibold transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet-600 sm:text-sm ${
+            className={`min-h-11 cursor-pointer rounded-full border px-5 py-2.5 text-xs font-semibold transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet-600 sm:text-sm ${
               region === item
                 ? 'border-violet-600 bg-violet-600 text-white'
                 : 'border-slate-200 bg-white text-slate-600 hover:border-violet-300 hover:bg-violet-50 hover:text-violet-700'
@@ -94,3 +94,4 @@ function LanguageFilter({
 }
 
 export default LanguageFilter
+

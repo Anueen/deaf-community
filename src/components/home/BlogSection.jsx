@@ -1,4 +1,4 @@
-
+﻿
 import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import {
@@ -13,7 +13,7 @@ gsap.registerPlugin(ScrollTrigger)
 
 const articles = [
   {
-    id: 1,
+    id: 1, slug: 'understanding-deaf-culture',
     category: 'Deaf Culture',
     title: 'Understanding Deaf culture',
     description:
@@ -23,7 +23,7 @@ const articles = [
     color: 'bg-violet-100 text-violet-700',
   },
   {
-    id: 2,
+    id: 2, slug: 'your-first-steps-into-signing',
     category: 'Sign Language',
     title: 'Your first steps into signing',
     description:
@@ -33,7 +33,7 @@ const articles = [
     color: 'bg-blue-100 text-blue-700',
   },
   {
-    id: 3,
+    id: 3, slug: 'connecting-beyond-borders',
     category: 'Community',
     title: 'Connecting beyond borders',
     description:
@@ -146,8 +146,8 @@ function BlogSection() {
           {articles.map((article) => (
             <Link
               key={article.id}
-              to="/blog"
-              aria-label={`Explore ${article.title}`}
+              to={`/blog/${article.slug}`}
+              aria-label={`Read ${article.title}`}
               className="blog-fade group flex flex-col overflow-hidden rounded-[28px] border border-slate-200 bg-white transition-shadow duration-300 hover:shadow-xl hover:shadow-violet-900/5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet-600"
             >
 
@@ -216,7 +216,7 @@ function BlogSection() {
 
                   <div className="flex items-center justify-between border-t border-slate-100 pt-5 text-sm font-semibold text-violet-700">
 
-                    Explore articles
+                    Read article
 
                     <HiOutlineArrowRight
                       size={18}
@@ -241,3 +241,4 @@ function BlogSection() {
 }
 
 export default BlogSection
+

@@ -1,4 +1,4 @@
-
+﻿
 import { useEffect, useRef, useState } from 'react'
 import {
   HiOutlineHeart,
@@ -38,7 +38,7 @@ function AboutHero() {
 
   return (
     <section
-      ref={heroRef}
+      ref={heroRef} aria-labelledby="about-heading"
       className="relative isolate overflow-hidden bg-[#f8f7fc] px-5 pb-16 pt-16 sm:px-8 lg:pb-24 lg:pt-24"
     >
 
@@ -77,7 +77,7 @@ function AboutHero() {
 
           </div>
 
-          <h1 className="mt-6 text-4xl font-extrabold leading-[1.15] tracking-tight text-slate-950 sm:text-5xl md:text-6xl lg:text-7xl">
+          <h1 id="about-heading" className="mt-6 text-4xl font-extrabold leading-[1.15] tracking-tight text-slate-950 sm:text-5xl md:text-6xl lg:text-7xl">
 
             Different backgrounds.
 
@@ -104,7 +104,7 @@ function AboutHero() {
 
             {!imageError ? (
               <img
-                src="/images/about-community.webp"
+                src="/images/about-community.webp" loading="eager" decoding="async"
                 alt="Community members connecting through visual communication"
                 onError={() => setImageError(true)}
                 className="h-full w-full object-cover"
@@ -211,3 +211,4 @@ function AboutHero() {
 }
 
 export default AboutHero
+

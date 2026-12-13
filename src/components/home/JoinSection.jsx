@@ -12,12 +12,11 @@ import {
 } from 'react-icons/hi2'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-
+import { communityLinks } from '../../data/communityLinks'
 gsap.registerPlugin(ScrollTrigger)
 
 // Add your actual Discord invitation URL
-const discordUrl = ''
-
+const discordUrl = communityLinks.discord
 const features = [
   {
     icon: HiOutlineGlobeAlt,

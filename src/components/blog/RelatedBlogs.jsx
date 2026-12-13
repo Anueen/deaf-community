@@ -1,4 +1,4 @@
-
+﻿
 import { Link } from 'react-router-dom'
 import { HiOutlineArrowUpRight } from 'react-icons/hi2'
 
@@ -43,7 +43,7 @@ function RelatedBlogs({ currentBlog }) {
           >
             View all articles
 
-            <HiOutlineArrowUpRight size={18} />
+            <HiOutlineArrowUpRight aria-hidden="true" size={18} />
           </Link>
 
         </div>
@@ -68,3 +68,4 @@ function RelatedBlogs({ currentBlog }) {
 }
 
 export default RelatedBlogs
+

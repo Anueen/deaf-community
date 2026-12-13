@@ -1,4 +1,4 @@
-
+﻿
 import {
   FaDiscord,
   FaTelegramPlane,
@@ -19,14 +19,14 @@ const platforms = [
     icon: FaDiscord,
     url: communityLinks.discord,
     description: 'Our main community',
-    color: 'bg-[#5865F2] hover:bg-[#4752C4]',
+    color: 'bg-[#4752C4] hover:bg-[#3944A8]',
   },
   {
     name: 'Telegram',
     icon: FaTelegramPlane,
     url: communityLinks.telegram,
     description: 'Stay connected',
-    color: 'bg-[#229ED9] hover:bg-[#1688bf]',
+    color: 'bg-[#0369A1] hover:bg-[#075985]',
   },
   {
     name: 'WhatsApp',
@@ -127,7 +127,7 @@ function AboutJoin() {
                     href={platform.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-bold text-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white ${platform.color}`}
+                    className={`mt-6 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-bold text-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white ${platform.color}`}
                   >
 
                     Join {platform.name}
@@ -175,3 +175,4 @@ function AboutJoin() {
 }
 
 export default AboutJoin
+
