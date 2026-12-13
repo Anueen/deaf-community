@@ -8,7 +8,8 @@ import Explore from './pages/Explore'
 import Blog from './pages/Blog'
 import About from './pages/About'
 import NotFound from './pages/NotFound'
-
+import LanguageDetails from './pages/LanguageDetails'
+import BlogDetails from './pages/BlogDetails'
 function App() {
   return (
     <div className="flex min-h-screen flex-col">
@@ -18,9 +19,20 @@ function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/explore" element={<Explore />} />
+
+          <Route
+            path="/explore/:slug"
+            element={<LanguageDetails />}
+          />
           <Route path="/blog" element={<Blog />} />
+
+          <Route
+            path="/blog/:slug"
+            element={<BlogDetails />}
+          />
           <Route path="/about" element={<About />} />
           <Route path="*" element={<NotFound />} />
+
         </Routes>
       </main>
 
