@@ -94,8 +94,8 @@ function LanguageDetails() {
             className="bg-[#f8f7fc] px-5 py-10 sm:px-8 lg:py-16"
         >
             <SEO
-                title={`${language.name} (${language.code})`}
-                description={language.description}
+                title={language.seoTitle || `${language.name} (${language.code})`}
+                description={language.seoDescription || language.description}
                 path={`/explore/${language.slug}`}
             />
             <div className="mx-auto max-w-7xl">
@@ -333,4 +333,5 @@ function LanguageDetails() {
 }
 
 export default LanguageDetails
+
 

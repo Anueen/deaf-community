@@ -1,4 +1,5 @@
-﻿
+﻿import { getCommunityLink } from '../utils/communityUtils'
+
 import { useState, useEffect, useRef } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 
@@ -13,11 +14,10 @@ import {
 
 import gsap from 'gsap'
 
-import { communityLinks } from '../data/communityLinks'
-
 const links = [
   { name: 'Home', path: '/' },
   { name: 'Explore', path: '/explore' },
+  { name: 'Events', path: '/events' },
   { name: 'Blog', path: '/blog' },
   { name: 'About', path: '/about' },
 ]
@@ -34,7 +34,7 @@ function DiscordButton({ mobile = false }) {
     ${mobile ? 'w-full' : ''}
   `
 
-  if (!communityLinks.discord) {
+  if (!getCommunityLink('discord')) {
     return (
       <span
         title="Discord invitation coming soon"
@@ -49,7 +49,7 @@ function DiscordButton({ mobile = false }) {
 
   return (
     <a
-      href={communityLinks.discord}
+      href={getCommunityLink('discord')}
       target="_blank"
       rel="noopener noreferrer"
       className={className}
@@ -332,4 +332,6 @@ function Header() {
 }
 
 export default Header
+
+
 

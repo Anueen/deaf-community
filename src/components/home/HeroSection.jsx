@@ -1,5 +1,7 @@
-﻿
-import { useEffect, useRef, useState } from 'react'
+﻿import { getCommunityLink } from '../../utils/communityUtils'
+import { getFeaturedLanguages } from '../../utils/languageUtils'
+
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { FaDiscord } from 'react-icons/fa'
 import {
@@ -8,75 +10,21 @@ import {
     HiOutlineHandRaised,
     HiOutlineUserGroup,
 } from 'react-icons/hi2'
-import gsap from 'gsap'
-import { communityLinks } from '../../data/communityLinks'
 
-const languages = [
-    { flag: 'us', name: 'ASL', fullName: 'American Sign Language', slug: 'american-sign-language' },
-    { flag: 'in', name: 'ISL', fullName: 'Indian Sign Language', slug: 'indian-sign-language' },
-    { flag: 'ph', name: 'FSL', fullName: 'Filipino Sign Language', slug: 'filipino-sign-language' },
-    { flag: 'jp', name: 'JSL', fullName: 'Japanese Sign Language', slug: 'japanese-sign-language' },
-]
+const languages = getFeaturedLanguages(4).map(language => ({
+    flag: language.flag,
+    name: language.code,
+    fullName: language.name,
+    slug: language.slug,
+}))
 
 function HeroSection() {
-    const heroRef = useRef(null)
     const [imageError, setImageError] = useState(false)
 
-    useEffect(() => {
-        const ctx = gsap.context(() => {
-            if (
-                window.matchMedia(
-                    '(prefers-reduced-motion: reduce)'
-                ).matches
-            ) return
 
-            const tl = gsap.timeline({
-                defaults: {
-                    duration: 0.8,
-                    ease: 'power3.out',
-                },
-            })
-
-            tl.from('.hero-reveal', {
-                y: 30,
-                opacity: 0,
-                stagger: 0.12,
-            })
-                .from(
-                    '.hero-image',
-                    {
-                        y: 40,
-                        scale: 0.96,
-                        opacity: 0,
-                    },
-                    '-=0.7'
-                )
-                .from(
-                    '.hero-card',
-                    {
-                        y: 30,
-                        opacity: 0,
-                        stagger: 0.15,
-                    },
-                    '-=0.5'
-                )
-                .from(
-                    '.hero-language',
-                    {
-                        y: 15,
-                        opacity: 0,
-                        stagger: 0.08,
-                    },
-                    '-=0.4'
-                )
-        }, heroRef)
-
-        return () => ctx.revert()
-    }, [])
 
     return (
         <section
-            ref={heroRef}
             aria-labelledby="hero-heading"
             className="relative overflow-hidden
       bg-[#f8f7fc] px-5 pb-12 pt-12
@@ -188,9 +136,9 @@ function HeroSection() {
                                 />
                             </Link>
 
-                            {communityLinks.discord ? (
+                            {getCommunityLink('discord') ? (
                                 <a
-                                    href={communityLinks.discord}
+                                    href={getCommunityLink('discord')}
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className="inline-flex items-center justify-center gap-3 rounded-full bg-[#4752C4] px-7 py-4 text-sm font-bold text-white transition-colors hover:bg-[#4752C4]"
@@ -246,6 +194,8 @@ function HeroSection() {
                             {!imageError ? (
                                 <img
                                     src="/images/hero-community.webp"
+                                    srcSet="/images/hero-community-480.webp 480w, /images/hero-community-768.webp 768w, /images/hero-community-1200.webp 1200w, /images/hero-community.webp 1448w"
+                                    sizes="(min-width: 1280px) 600px, (min-width: 1024px) 45vw, calc(100vw - 40px)"
                                     alt="Deaf community members communicating
                   together using sign language"
                                     width={1200}
@@ -489,6 +439,8 @@ function HeroSection() {
 }
 
 export default HeroSection
+
+
 
 
 

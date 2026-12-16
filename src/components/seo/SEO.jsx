@@ -1,56 +1,62 @@
-﻿
-import { siteConfig } from '../../data/siteConfig'
+import { siteConfig } from "../../data/siteConfig";
 
-function SEO({
+export default function SEO({
   title,
   description = siteConfig.description,
-  path = '/',
+  path = "/",
   image = siteConfig.image,
-  type = 'website',
+  imageAlt = siteConfig.imageAlt || "",
+  type = "website",
   noindex = false,
 }) {
+  const baseUrl = siteConfig.url?.replace(/\/+$/, "") || "";
+
   const pageTitle = title
     ? `${title} | ${siteConfig.name}`
-    : siteConfig.title
+    : siteConfig.title;
 
-  const baseUrl = siteConfig.url.trim().replace(/\/+$/, '')
+  const indexingAllowed =
+    siteConfig.indexingEnabled === true &&
+    Boolean(baseUrl) &&
+    !noindex;
 
-  const canonicalUrl = baseUrl
-    ? new URL(path, `${baseUrl}/`).href
-    : ''
+  const normalizedPath =
+    `/${path.replace(/^\/+|\/+$/g, "")}`;
 
-  const imageUrl = baseUrl
-    ? new URL(image, `${baseUrl}/`).href
-    : ''
+  const canonicalPath =
+    normalizedPath === "/"
+      ? "/"
+      : `${normalizedPath}/`;
+
+  const canonical = baseUrl
+    ? `${baseUrl}${canonicalPath}`
+    : "";
+
+  const imageUrl = image?.startsWith("https://")
+    ? image
+    : baseUrl && image?.startsWith("/")
+      ? `${baseUrl}${image}`
+      : "";
 
   return (
     <>
-      {/* Basic SEO */}
       <title>{pageTitle}</title>
 
-      <meta
-        name="description"
-        content={description}
-      />
+      <meta name="description" content={description} />
 
       <meta
         name="robots"
         content={
-          (noindex || !baseUrl)
-            ? 'noindex, follow'
-            : 'index, follow'
+          indexingAllowed
+            ? "index, follow"
+            : "noindex, follow"
         }
       />
 
-      {/* Canonical URL */}
-      {canonicalUrl && !noindex && (
-        <link
-          rel="canonical"
-          href={canonicalUrl}
-        />
+      {canonical && !noindex && (
+        <link rel="canonical" href={canonical} />
       )}
 
-      {/* Open Graph */}
       <meta property="og:type" content={type} />
 
       <meta
@@ -59,44 +65,40 @@ function SEO({
       />
 
       <meta
-        property="og:title"
-        content={pageTitle}
+        property="og:locale"
+        content={siteConfig.locale}
       />
+
+      <meta property="og:title" content={pageTitle} />
 
       <meta
         property="og:description"
         content={description}
       />
 
-      <meta
-        property="og:locale"
-        content={siteConfig.locale}
-      />
-
-      {canonicalUrl && !noindex && (
-        <meta
-          property="og:url"
-          content={canonicalUrl}
-        />
+      {canonical && !noindex && (
+        <meta property="og:url" content={canonical} />
       )}
 
       {imageUrl && (
-        <meta
-          property="og:image"
-          content={imageUrl}
-        />
+        <>
+          <meta property="og:image" content={imageUrl} />
+
+          {imageAlt && (
+            <meta
+              property="og:image:alt"
+              content={imageAlt}
+            />
+          )}
+        </>
       )}
 
-      {/* Twitter / X */}
       <meta
         name="twitter:card"
-        content="summary_large_image"
+        content={imageUrl ? "summary_large_image" : "summary"}
       />
 
-      <meta
-        name="twitter:title"
-        content={pageTitle}
-      />
+      <meta name="twitter:title" content={pageTitle} />
 
       <meta
         name="twitter:description"
@@ -104,14 +106,17 @@ function SEO({
       />
 
       {imageUrl && (
-        <meta
-          name="twitter:image"
-          content={imageUrl}
-        />
+        <>
+          <meta name="twitter:image" content={imageUrl} />
+
+          {imageAlt && (
+            <meta
+              name="twitter:image:alt"
+              content={imageAlt}
+            />
+          )}
+        </>
       )}
     </>
-  )
+  );
 }
-
-export default SEO
-

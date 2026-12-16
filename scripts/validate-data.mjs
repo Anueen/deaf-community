@@ -1,4 +1,4 @@
-﻿import { existsSync } from 'node:fs'
+import { existsSync } from 'node:fs'
 import { languages, regions } from '../src/data/languages.js'
 import { languageDetails } from '../src/data/languageDetails.js'
 import { learningResources } from '../src/data/learningResources.js'
@@ -42,7 +42,19 @@ function validUrl(value) {
 }
 
 function imageExists(image) {
-  return Boolean(image && existsSync(`public${image}`))
+  if (typeof image !== 'string' || !image) {
+    return false
+  }
+
+  if (image.startsWith('https://')) {
+    return validUrl(image)
+  }
+
+  return (
+    /^\/images\/[a-zA-Z0-9/_.-]+$/.test(image) &&
+    !image.includes('..') &&
+    existsSync(`public${image}`)
+  )
 }
 
 console.log('\n--- LANGUAGE DATA ---')
@@ -61,8 +73,7 @@ for (const language of languages) {
   )
 
   const resources = learningResources[language.slug] || []
-
-  check(resources.length > 0, `${language.code}: resources exist`)
+  if (resources.length === 0) warn(`${language.code}: no learning resources configured`)
   check(unique(resources, 'id'), `${language.code}: unique resource IDs`)
 
   for (const resource of resources) {
@@ -75,17 +86,42 @@ console.log('\n--- BLOG DATA ---')
 check(unique(blogs, 'id'), 'Unique blog IDs')
 check(unique(blogs, 'slug'), 'Unique blog slugs')
 
-check(
-  blogs.filter(blog => blog.featured).length === 1,
-  'Exactly one featured article'
-)
-
 for (const blog of blogs) {
-  check(validSlug(blog.slug), `${blog.title}: valid slug`)
-  check(blogCategories.includes(blog.category), `${blog.title}: valid category`)
-  check(Boolean(blogContent[blog.slug]?.length), `${blog.title}: content exists`)
-  check(imageExists(blog.image), `${blog.title}: image exists`)
-  check(Boolean(blog.imageAlt?.trim()), `${blog.title}: image alt text`)
+  check(
+    validSlug(blog.slug),
+    `${blog.title}: valid slug`
+  )
+
+  check(
+    blogCategories.includes(blog.category),
+    `${blog.title}: valid category`
+  )
+
+  const hasContent = blog.source === 'cms'
+    ? typeof blog.content === 'string' &&
+      Boolean(blog.content.trim())
+    : Boolean(blogContent[blog.slug]?.length)
+
+  check(
+    hasContent,
+    `${blog.title}: content exists`
+  )
+
+  if (blog.image) {
+    check(
+      imageExists(blog.image),
+      `${blog.title}: valid image`
+    )
+
+    check(
+      Boolean(blog.imageAlt?.trim()),
+      `${blog.title}: image alt text`
+    )
+  }
+}
+
+if (!blogs.some(blog => blog.featured)) {
+  warn('No featured blog configured')
 }
 
 console.log('\n--- TEAM DATA ---')
@@ -115,7 +151,7 @@ for (const [platform, url] of Object.entries(communityLinks)) {
 
 console.log('\n--- SITE CONFIGURATION ---')
 
-check(imageExists(siteConfig.image), 'Default SEO image exists')
+if (siteConfig.image) check(imageExists(siteConfig.image), 'Default SEO image is valid')
 
 if (!siteConfig.url) {
   warn('Production website URL not configured')

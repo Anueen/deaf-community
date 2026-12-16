@@ -1,11 +1,10 @@
-﻿
+import { getActiveCommunityPlatforms } from '../utils/communityUtils'
+import { communityIcons } from './community/communityIcons'
+
+
 import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
-import {
-    FaDiscord,
-    FaTelegramPlane,
-    FaWhatsapp,
-} from 'react-icons/fa'
+
 import {
     HiOutlineHandRaised,
     HiOutlineArrowUpRight,
@@ -14,33 +13,22 @@ import {
 
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { communityLinks } from '../data/communityLinks'
+
 gsap.registerPlugin(ScrollTrigger)
 
 const links = [
     { name: 'Home', path: '/' },
     { name: 'Explore', path: '/explore' },
-    { name: 'Blog', path: '/blog' },
+    { name: 'Events', path: '/events' },
+  { name: 'Blog', path: '/blog' },
     { name: 'About', path: '/about' },
 ]
 
-const socials = [
-    {
-        name: 'Discord',
-        icon: FaDiscord,
-        url: communityLinks.discord,
-    },
-    {
-        name: 'Telegram',
-        icon: FaTelegramPlane,
-        url: communityLinks.telegram,
-    },
-    {
-        name: 'WhatsApp',
-        icon: FaWhatsapp,
-        url: communityLinks.whatsapp,
-    },
-].filter((social) => social.url)
+const socials = getActiveCommunityPlatforms().map(platform => ({
+    name: platform.name,
+    icon: communityIcons[platform.id],
+    url: platform.url,
+}))
 
 const currentYear = new Date().getFullYear()
 
@@ -283,4 +271,6 @@ function Footer() {
 }
 
 export default Footer
+
+
 

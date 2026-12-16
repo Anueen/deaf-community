@@ -1,4 +1,4 @@
-﻿
+
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 
@@ -27,7 +27,7 @@ function BlogCard({ blog }) {
             {/* Image */}
             <div className="relative aspect-[16/10] overflow-hidden rounded-[20px] bg-violet-100">
 
-                {!imageError ? (
+                {blog.image && !imageError ? (
                     <img
                         src={blog.image}
                         alt={blog.imageAlt}

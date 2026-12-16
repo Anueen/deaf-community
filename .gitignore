@@ -53,3 +53,7 @@ Desktop.ini
 dist-ssr/
 ssr-debug.html
 *.bak
+
+.env.local
+
+cms-imports/

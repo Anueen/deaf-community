@@ -1,4 +1,4 @@
-﻿
+
 import { useState } from 'react'
 import {
     HiOutlineArrowUpRight,
@@ -21,7 +21,7 @@ function FeaturedBlog({ blog }) {
                     {/* Featured Image */}
                     <div className="relative min-h-64 overflow-hidden bg-violet-100 sm:min-h-80 lg:min-h-[440px]">
 
-                        {!imageError ? (
+                        {blog.image && !imageError ? (
                             <img
                                 src={blog.image}
                                 alt={blog.imageAlt}

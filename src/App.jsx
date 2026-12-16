@@ -1,4 +1,6 @@
-﻿import { Routes, Route } from 'react-router-dom'
+﻿import EventDetails from './pages/EventDetails'
+import Events from './pages/Events'
+import { Routes, Route } from 'react-router-dom'
 
 import Header from './components/Header'
 import Footer from './components/Footer'
@@ -29,7 +31,9 @@ function App() {
           <Route path="/" element={<Home />} />
           <Route path="/explore" element={<Explore />} />
           <Route path="/explore/:slug" element={<LanguageDetails />} />
-          <Route path="/blog" element={<Blog />} />
+          <Route path="/events" element={<Events />} />
+            <Route path="/events/:slug" element={<EventDetails />} />
+            <Route path="/blog" element={<Blog />} />
           <Route path="/blog/:slug" element={<BlogDetails />} />
           <Route path="/about" element={<About />} />
           <Route path="*" element={<NotFound />} />
@@ -42,3 +46,5 @@ function App() {
 }
 
 export default App
+
+

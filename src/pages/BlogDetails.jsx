@@ -1,4 +1,5 @@
-﻿
+import RichBlogContent from '../components/blog/RichBlogContent'
+
 import { useEffect, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 
@@ -30,7 +31,7 @@ function BlogDetails() {
         (item) => item.slug === slug
     )
 
-    const content = blogContent[slug]
+    const content = blog?.source === 'cms' ? blog.content : blogContent[slug]
 
     if (!blog || !content) {
         return <NotFound />
@@ -52,14 +53,13 @@ function BlogArticle({ blog, content }) {
     const [imageError, setImageError] = useState(false)
 
     // Calculate estimated reading time
-    const wordCount = content
-        .map((section) =>
+    const readableText = typeof content === 'string'
+        ? content.replace(/<[^>]*>/g, ' ')
+        : content.map(section =>
             [section.heading, ...section.paragraphs].join(' ')
-        )
-        .join(' ')
-        .trim()
-        .split(/\s+/)
-        .length
+          ).join(' ')
+
+    const wordCount = readableText.trim().split(/\s+/).length
 
     const readTime = Math.max(
         1,
@@ -102,10 +102,11 @@ function BlogArticle({ blog, content }) {
     return (
         <div ref={pageRef}>
             <SEO
-                title={blog.title}
-                description={blog.description}
+                title={blog.seoTitle || blog.title}
+                description={blog.seoDescription || blog.description}
                 path={`/blog/${blog.slug}`}
-                image={blog.image}
+                image={blog.image || undefined}
+                imageAlt={blog.imageAlt || undefined}
                 type="article"
             />
             <StructuredData blog={blog} />
@@ -178,7 +179,7 @@ function BlogArticle({ blog, content }) {
                     {/* Cover Image */}
                     <div className="article-fade aspect-[4/3] overflow-hidden rounded-[28px] bg-violet-100 sm:aspect-[16/9] lg:aspect-[21/9] lg:rounded-[36px]">
 
-                        {!imageError ? (
+                        {blog.image && !imageError ? (
                             <img
                                 src={blog.image}
                                 alt={blog.imageAlt}
@@ -200,7 +201,9 @@ function BlogArticle({ blog, content }) {
 
                         <div className="mt-8 rounded-[28px] border border-slate-200 bg-white p-6 sm:p-10 lg:p-12">
 
-                            {content.map((section, index) => (
+                            {typeof content === 'string' ? (
+                                <RichBlogContent content={content} />
+                            ) : content.map((section, index) => (
                                 <section
                                     key={section.heading}
                                     className={index === 0 ? '' : 'mt-12'}

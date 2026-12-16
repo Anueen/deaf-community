@@ -1,0 +1,227 @@
+// AUTO-GENERATED MEDIA MANIFEST.
+// Run npm run media:scan to regenerate.
+
+export const mediaManifest = {
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-16T10:10:13.872Z",
+  "count": 18,
+  "totalSize": 5374084,
+  "images": [
+    {
+      "id": "blog/deaf-culture-guide.webp",
+      "name": "deaf-culture-guide.webp",
+      "url": "/images/blog/deaf-culture-guide.webp",
+      "category": "blog",
+      "format": "webp",
+      "width": 733,
+      "height": 417,
+      "size": 31214,
+      "animated": false,
+      "updatedAt": "2026-12-16T09:27:06.384Z"
+    },
+    {
+      "id": "blog/deaf-culture.jpg",
+      "name": "deaf-culture.jpg",
+      "url": "/images/blog/deaf-culture.jpg",
+      "category": "blog",
+      "format": "jpg",
+      "width": 5160,
+      "height": 3440,
+      "size": 1745230,
+      "animated": false,
+      "updatedAt": "2026-12-14T09:06:34.848Z"
+    },
+    {
+      "id": "blog/deaf-culture.webp",
+      "name": "deaf-culture.webp",
+      "url": "/images/blog/deaf-culture.webp",
+      "category": "blog",
+      "format": "webp",
+      "width": 1600,
+      "height": 1067,
+      "size": 123898,
+      "animated": false,
+      "updatedAt": "2026-12-14T09:06:34.856Z"
+    },
+    {
+      "id": "blog/global-community.jpg",
+      "name": "global-community.jpg",
+      "url": "/images/blog/global-community.jpg",
+      "category": "blog",
+      "format": "jpg",
+      "width": 1336,
+      "height": 899,
+      "size": 183797,
+      "animated": false,
+      "updatedAt": "2026-12-14T09:06:34.865Z"
+    },
+    {
+      "id": "blog/global-community.webp",
+      "name": "global-community.webp",
+      "url": "/images/blog/global-community.webp",
+      "category": "blog",
+      "format": "webp",
+      "width": 1336,
+      "height": 899,
+      "size": 155236,
+      "animated": false,
+      "updatedAt": "2026-12-14T09:06:34.871Z"
+    },
+    {
+      "id": "blog/learn-sign-language.jpg",
+      "name": "learn-sign-language.jpg",
+      "url": "/images/blog/learn-sign-language.jpg",
+      "category": "blog",
+      "format": "jpg",
+      "width": 1200,
+      "height": 670,
+      "size": 109725,
+      "animated": false,
+      "updatedAt": "2026-12-14T09:06:34.873Z"
+    },
+    {
+      "id": "blog/learn-sign-language.webp",
+      "name": "learn-sign-language.webp",
+      "url": "/images/blog/learn-sign-language.webp",
+      "category": "blog",
+      "format": "webp",
+      "width": 1200,
+      "height": 670,
+      "size": 96100,
+      "animated": false,
+      "updatedAt": "2026-12-14T09:06:34.879Z"
+    },
+    {
+      "id": "events/community-meetup.webp",
+      "name": "community-meetup.webp",
+      "url": "/images/events/community-meetup.webp",
+      "category": "events",
+      "format": "webp",
+      "width": 626,
+      "height": 626,
+      "size": 39504,
+      "animated": false,
+      "updatedAt": "2026-12-16T09:28:18.581Z"
+    },
+    {
+      "id": "about-community.jpg",
+      "name": "about-community.jpg",
+      "url": "/images/about-community.jpg",
+      "category": "general",
+      "format": "jpg",
+      "width": 640,
+      "height": 427,
+      "size": 49277,
+      "animated": false,
+      "updatedAt": "2026-12-14T09:06:34.782Z"
+    },
+    {
+      "id": "about-community.webp",
+      "name": "about-community.webp",
+      "url": "/images/about-community.webp",
+      "category": "general",
+      "format": "webp",
+      "width": 640,
+      "height": 427,
+      "size": 43088,
+      "animated": false,
+      "updatedAt": "2026-12-14T09:06:34.783Z"
+    },
+    {
+      "id": "general/community-banner.webp",
+      "name": "community-banner.webp",
+      "url": "/images/general/community-banner.webp",
+      "category": "general",
+      "format": "webp",
+      "width": 739,
+      "height": 415,
+      "size": 27086,
+      "animated": false,
+      "updatedAt": "2026-12-16T09:30:20.356Z"
+    },
+    {
+      "id": "hero-community-1200.webp",
+      "name": "hero-community-1200.webp",
+      "url": "/images/hero-community-1200.webp",
+      "category": "general",
+      "format": "webp",
+      "width": 1200,
+      "height": 900,
+      "size": 87206,
+      "animated": false,
+      "updatedAt": "2026-12-14T09:48:25.853Z"
+    },
+    {
+      "id": "hero-community-480.webp",
+      "name": "hero-community-480.webp",
+      "url": "/images/hero-community-480.webp",
+      "category": "general",
+      "format": "webp",
+      "width": 480,
+      "height": 360,
+      "size": 23886,
+      "animated": false,
+      "updatedAt": "2026-12-14T09:48:25.588Z"
+    },
+    {
+      "id": "hero-community-768.webp",
+      "name": "hero-community-768.webp",
+      "url": "/images/hero-community-768.webp",
+      "category": "general",
+      "format": "webp",
+      "width": 768,
+      "height": 576,
+      "size": 48938,
+      "animated": false,
+      "updatedAt": "2026-12-14T09:48:25.677Z"
+    },
+    {
+      "id": "hero-community.png",
+      "name": "hero-community.png",
+      "url": "/images/hero-community.png",
+      "category": "general",
+      "format": "png",
+      "width": 1448,
+      "height": 1086,
+      "size": 2426471,
+      "animated": false,
+      "updatedAt": "2026-12-14T09:06:34.940Z"
+    },
+    {
+      "id": "hero-community.webp",
+      "name": "hero-community.webp",
+      "url": "/images/hero-community.webp",
+      "category": "general",
+      "format": "webp",
+      "width": 1448,
+      "height": 1086,
+      "size": 138610,
+      "animated": false,
+      "updatedAt": "2026-12-14T09:06:34.954Z"
+    },
+    {
+      "id": "team/founder.webp",
+      "name": "founder.webp",
+      "url": "/images/team/founder.webp",
+      "category": "team",
+      "format": "webp",
+      "width": 447,
+      "height": 447,
+      "size": 26868,
+      "animated": false,
+      "updatedAt": "2026-12-14T12:28:37.698Z"
+    },
+    {
+      "id": "team/member-profile.webp",
+      "name": "member-profile.webp",
+      "url": "/images/team/member-profile.webp",
+      "category": "team",
+      "format": "webp",
+      "width": 800,
+      "height": 1021,
+      "size": 17950,
+      "animated": false,
+      "updatedAt": "2026-12-16T09:29:18.554Z"
+    }
+  ]
+}

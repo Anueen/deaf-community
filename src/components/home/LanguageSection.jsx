@@ -1,4 +1,5 @@
-﻿
+﻿import { getFeaturedLanguages } from '../../utils/languageUtils'
+
 import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import {
@@ -12,36 +13,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
 gsap.registerPlugin(ScrollTrigger)
 
-const languages = [
-    {
-        code: 'ASL', slug: 'american-sign-language',
-        name: 'American Sign Language',
-        country: 'United States',
-        flag: 'us',
-        color: 'bg-violet-100 text-violet-700',
-    },
-    {
-        code: 'ISL', slug: 'indian-sign-language',
-        name: 'Indian Sign Language',
-        country: 'India',
-        flag: 'in',
-        color: 'bg-orange-100 text-orange-700',
-    },
-    {
-        code: 'FSL', slug: 'filipino-sign-language',
-        name: 'Filipino Sign Language',
-        country: 'Philippines',
-        flag: 'ph',
-        color: 'bg-blue-100 text-blue-700',
-    },
-    {
-        code: 'JSL', slug: 'japanese-sign-language',
-        name: 'Japanese Sign Language',
-        country: 'Japan',
-        flag: 'jp',
-        color: 'bg-pink-100 text-pink-700',
-    },
-]
+const languages = getFeaturedLanguages(4)
 
 function LanguageSection() {
     const sectionRef = useRef(null)
@@ -258,4 +230,5 @@ function LanguageSection() {
 }
 
 export default LanguageSection
+
 
