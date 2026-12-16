@@ -1,35 +1,21 @@
+// AUTO-GENERATED FROM TEAM CMS EXPORT.
+// Do not edit manually.
 
 export const team = [
-  // Add approved team members here.
-
   {
-    id: 1,
-    name: 'Member Name',
-    role: 'Founder',
-    country: 'India',
-    flag: 'in',
-    image: '/images/team/founder.webp',
-    description:
-      'Passionate about building a connected global Deaf community.',
-  },
-  {
-    id: 2,
-    name: 'Member Name',
-    role: 'Administrator',
-    country: 'Philippines',
-    flag: 'ph',
-    image: '/images/team/admin.webp',
-    description:
-      'Supporting community activities and meaningful connections.',
-  },
-  {
-    id: 3,
-    name: 'Member Name',
-    role: 'Moderator',
-    country: 'United States',
-    flag: 'us',
-    image: '/images/team/moderator.webp',
-    description:
-      'Helping maintain a welcoming and respectful community.',
-  },
+    "id": "4qcogNxOrVs4K25ujbZx",
+    "name": "Anurag Kohli",
+    "role": "Community Manager",
+    "country": "India",
+    "flag": "in",
+    "image": "/images/team/founder.webp",
+    "description": "test - test - test",
+    "signLanguage": "ISL , ASL and BSL",
+    "website": "",
+    "instagram": "",
+    "linkedin": "",
+    "youtube": "",
+    "displayOrder": 2,
+    "featured": true
+  }
 ]

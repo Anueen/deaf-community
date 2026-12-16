@@ -1,20 +1,9 @@
-﻿import { render } from '../dist-ssr/entry-server.js'
-import { languages } from '../src/data/languages.js'
-import { blogs } from '../src/data/blogs.js'
+import { publicRoutes } from './public-routes.mjs'
+import { render } from '../dist-ssr/entry-server.js'
 
-const routes = [
-  '/',
-  '/explore',
-  '/blog',
-  '/about',
-  ...languages.map(
-    (language) => `/explore/${language.slug}`
-  ),
-  ...blogs.map(
-    (blog) => `/blog/${blog.slug}`
-  ),
-  '/test-not-found',
-]
+
+
+const routes = [...publicRoutes]
 
 let passed = 0
 let failed = 0
@@ -65,3 +54,4 @@ console.log('==============================')
 if (failed > 0) {
   process.exitCode = 1
 }
+

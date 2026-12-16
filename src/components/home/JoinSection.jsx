@@ -1,3 +1,4 @@
+﻿import { getCommunityLink } from '../../utils/communityUtils'
 
 import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
@@ -12,11 +13,11 @@ import {
 } from 'react-icons/hi2'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { communityLinks } from '../../data/communityLinks'
+
 gsap.registerPlugin(ScrollTrigger)
 
 // Add your actual Discord invitation URL
-const discordUrl = communityLinks.discord
+const discordUrl = getCommunityLink('discord')
 const features = [
   {
     icon: HiOutlineGlobeAlt,
@@ -250,3 +251,4 @@ function JoinSection() {
 }
 
 export default JoinSection
+

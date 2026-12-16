@@ -1,4 +1,5 @@
-﻿import {
+import { publicRoutes } from './public-routes.mjs'
+import {
   readFileSync,
   writeFileSync,
   mkdirSync,
@@ -8,23 +9,36 @@
 import { dirname, join } from 'node:path'
 
 import { render } from '../dist-ssr/entry-server.js'
-import { languages } from '../src/data/languages.js'
-import { blogs } from '../src/data/blogs.js'
+
+
 
 const template = readFileSync('dist/index.html', 'utf8')
 
-const routes = [
-  '/',
-  '/explore',
-  '/blog',
-  '/about',
-  ...languages.map(
-    (language) => `/explore/${language.slug}`
-  ),
-  ...blogs.map(
-    (blog) => `/blog/${blog.slug}`
-  ),
-]
+// ========================================
+// ADMIN APPLICATION SHELL
+// ========================================
+
+const adminShell = template
+  .replace(/<title[^>]*>[\s\S]*?<\/title>/gi, '')
+  .replace(/<meta\b[^>]*name=["']robots["'][^>]*>/gi, '')
+  .replace(
+    '</head>',
+    '<title>Deaf Community Admin</title>' +
+    '<meta name="robots" content="noindex,nofollow">' +
+    '</head>'
+  )
+
+mkdirSync('dist/admin', { recursive: true })
+
+writeFileSync(
+  'dist/admin/index.html',
+  adminShell,
+  'utf8'
+)
+
+console.log('PASS Admin application shell')
+
+const routes = [...publicRoutes]
 
 const uniqueRoutes = [...new Set(routes)]
 
@@ -104,4 +118,5 @@ console.log(`Pages generated: ${uniqueRoutes.length}`)
 console.log('Custom 404 generated: Yes')
 console.log('STATIC PRERENDER COMPLETED')
 console.log('==============================')
+
 

@@ -1,96 +1,112 @@
-﻿
-import { mkdirSync, writeFileSync, rmSync } from 'node:fs'
+import fs from "node:fs";
+import path from "node:path";
 
-import { siteConfig } from '../src/data/siteConfig.js'
-import { languages } from '../src/data/languages.js'
-import { blogs } from '../src/data/blogs.js'
+import { siteConfig } from "../src/data/siteConfig.js";
+import { publicRoutes } from "./public-routes.mjs";
 
-const baseUrl = siteConfig.url.trim().replace(/\/+$/, '')
+const output = path.resolve("dist");
 
-mkdirSync('dist', { recursive: true })
+fs.mkdirSync(output, { recursive: true });
 
-if (!baseUrl) {
-  rmSync('dist/sitemap.xml', { force: true })
+const robotsPath = path.join(output, "robots.txt");
+const sitemapPath = path.join(output, "sitemap.xml");
 
-  writeFileSync(
-    'dist/robots.txt',
-    'User-agent: *\nDisallow: /\n'
-  )
+const baseUrl = siteConfig.url?.replace(/\/+$/, "") || "";
 
-  console.warn(
-    'SEO: Production URL missing. Sitemap skipped.'
-  )
-
-  console.warn(
-    'SEO: Preview website crawling disabled.'
-  )
-
-  process.exit(0)
-}
-
-const domain = new URL(baseUrl)
-
-if (
-  domain.protocol !== 'https:' ||
-  domain.pathname !== '/' ||
-  domain.search ||
-  domain.hash ||
-  domain.username ||
-  domain.password
-) {
-  throw new Error('Production URL must be a valid HTTPS origin')
-}
-
-const routes = [
-  '/',
-  '/explore',
-  '/blog',
-  '/about',
-
-  ...languages.map(
-    (language) => `/explore/${language.slug}`
-  ),
-
-  ...blogs.map(
-    (blog) => `/blog/${blog.slug}`
-  ),
-]
-
-const uniqueRoutes = [...new Set(routes)]
+const indexingEnabled =
+  siteConfig.indexingEnabled === true;
 
 function escapeXml(value) {
-  return value
-    .replaceAll('&', '&amp;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;')
-    .replaceAll('"', '&quot;')
-    .replaceAll("'", '&apos;')
+  return String(value)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&apos;");
 }
 
-const urls = uniqueRoutes.map((route) => {
-  const url = new URL(route, `${baseUrl}/`).href
+if (baseUrl) {
+  const url = new URL(baseUrl);
 
-  return `  <url>
-    <loc>${escapeXml(url)}</loc>
-  </url>`
-})
+  if (
+    url.protocol !== "https:" ||
+    url.username ||
+    url.password ||
+    url.port ||
+    url.pathname !== "/" ||
+    url.search ||
+    url.hash
+  ) {
+    throw new Error("Invalid production website URL.");
+  }
+}
 
-const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.join('\n')}
-</urlset>
-`
+if (indexingEnabled && !baseUrl) {
+  throw new Error(
+    "Production website URL required for indexing."
+  );
+}
 
-const robots = `User-agent: *
-Allow: /
+if (!indexingEnabled) {
+  const robots = [
+    "User-agent: *",
+    "Allow: /",
+    "Disallow: /admin",
+    "",
+  ].join("\n");
 
-Sitemap: ${baseUrl}/sitemap.xml
-`
+  fs.writeFileSync(robotsPath, robots, "utf8");
 
-writeFileSync('dist/sitemap.xml', sitemap)
-writeFileSync('dist/robots.txt', robots)
+  if (fs.existsSync(sitemapPath)) {
+    fs.unlinkSync(sitemapPath);
+  }
 
-console.log('SEO: sitemap.xml generated')
-console.log('SEO: robots.txt generated')
-console.log(`SEO: ${uniqueRoutes.length} URLs included`)
+  console.log("SEO: Indexing disabled.");
+  console.log("SEO: Public pages use noindex metadata.");
+  console.log("SEO: Sitemap disabled.");
 
+} else {
+  const routes = [...new Set(publicRoutes)].filter(
+    (route) =>
+      route.startsWith("/") &&
+      !route.startsWith("//") &&
+      !route.startsWith("/admin")
+  );
+
+  const entries = routes.map((route) => {
+    const canonicalRoute = route === "/"
+      ? "/"
+      : `${route.replace(/\/+$/, "")}/`;
+
+    const url = `${baseUrl}${canonicalRoute}`;
+
+    return [
+      "  <url>",
+      `    <loc>${escapeXml(url)}</loc>`,
+      "  </url>",
+    ].join("\n");
+  });
+
+  const sitemap = [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    ...entries,
+    "</urlset>",
+    "",
+  ].join("\n");
+
+  const robots = [
+    "User-agent: *",
+    "Allow: /",
+    "Disallow: /admin",
+    `Sitemap: ${baseUrl}/sitemap.xml`,
+    "",
+  ].join("\n");
+
+  fs.writeFileSync(sitemapPath, sitemap, "utf8");
+  fs.writeFileSync(robotsPath, robots, "utf8");
+
+  console.log("SEO: Indexing enabled.");
+  console.log("SEO: Sitemap generated.");
+  console.log("SEO: Public routes:", routes.length);
+}

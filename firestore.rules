@@ -1,0 +1,1017 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function validSeo(data) {
+
+      return data.keys().hasAll([
+        'name',
+        'title',
+        'description',
+        'url',
+        'image',
+        'imageAlt',
+        'locale',
+        'indexingEnabled',
+        'updatedAt'
+      ])
+
+      && data.keys().hasOnly([
+        'name',
+        'title',
+        'description',
+        'url',
+        'image',
+        'imageAlt',
+        'locale',
+        'indexingEnabled',
+        'updatedAt'
+      ])
+
+      && validRequiredText(data.name, 80)
+
+      && validRequiredText(data.title, 70)
+
+      && validRequiredText(data.description, 160)
+
+      && validText(data.url, 2048)
+
+      && (
+        data.url == ''
+        || data.url.matches(
+          '^https://[a-zA-Z0-9.-]+$'
+        )
+      )
+
+      && validImage(data.image)
+
+      && validText(data.image, 2048)
+
+      && validText(data.imageAlt, 250)
+
+      && data.locale in [
+        'en_US',
+        'en_GB',
+        'en_IN',
+        'en_AU'
+      ]
+
+      && data.indexingEnabled is bool
+
+      && (
+        data.indexingEnabled == false
+        || data.url != ''
+      )
+
+      && (
+        data.indexingEnabled == false
+        || data.image == ''
+        || data.imageAlt.size() > 0
+      )
+
+      && data.updatedAt is timestamp
+
+      && data.updatedAt == request.time;
+
+    }
+    // ========================================
+    // ADMIN AUTHORIZATION
+    // ========================================
+
+    function canManageContent() {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+        && get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.active == true
+        && get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.role in ['owner', 'admin', 'editor'];
+    }
+
+function isAdmin() {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+        && get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.active == true
+        && get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.role in ['owner', 'admin'];
+    }
+
+    // ========================================
+    // SHARED VALIDATION
+    // ========================================
+
+    function validText(value, limit) {
+      return value is string
+        && value.size() <= limit;
+    }
+
+    function validRequiredText(value, limit) {
+      return validText(value, limit)
+        && value.size() > 0;
+    }
+
+    function validSlug(value) {
+      return validRequiredText(value, 160)
+        && value.matches('^[a-z0-9]+(-[a-z0-9]+)*$');
+    }
+
+    function validUrl(value) {
+      return validText(value, 2048)
+        && (
+          value == ''
+          || value.matches('^https://[^\\s]+$')
+        );
+    }
+
+    function validImage(value) {
+      return validText(value, 2048)
+        && (
+          value == ''
+          || value.matches('^https://[^\\s]+$')
+          || (
+            value.matches('^/images/[a-zA-Z0-9/_\\.-]+$')
+            && !value.matches('.*\\.\\..*')
+          )
+        );
+    }
+
+    // ========================================
+    // BLOG TAG VALIDATION
+    // ========================================
+
+    function validTag(tags, index) {
+      return tags.size() <= index
+        || (
+          tags[index] is string
+          && tags[index].size() > 0
+          && tags[index].size() <= 40
+        );
+    }
+
+    function validTags(tags) {
+      return tags is list
+        && tags.size() <= 10
+        && tags.toSet().size() == tags.size()
+        && validTag(tags, 0)
+        && validTag(tags, 1)
+        && validTag(tags, 2)
+        && validTag(tags, 3)
+        && validTag(tags, 4)
+        && validTag(tags, 5)
+        && validTag(tags, 6)
+        && validTag(tags, 7)
+        && validTag(tags, 8)
+        && validTag(tags, 9);
+    }
+
+    // ========================================
+    // BLOG VALIDATION
+    // ========================================
+
+    function validBlog(data) {
+      return data.keys().hasAll([
+        'title', 'slug', 'excerpt', 'content',
+        'category', 'author', 'image',
+        'seoTitle', 'seoDescription', 'status',
+        'createdAt', 'updatedAt'
+      ])
+
+      && data.keys().hasOnly([
+        'title', 'slug', 'excerpt', 'content',
+        'category', 'author', 'image',
+        'imageAlt', 'showImage',
+        'country', 'signLanguage', 'tags',
+        'featured', 'seoTitle',
+        'seoDescription', 'status',
+        'createdAt', 'updatedAt'
+      ])
+
+      && validRequiredText(data.title, 150)
+      && validSlug(data.slug)
+
+      && validText(data.excerpt, 500)
+      && validText(data.content, 100000)
+
+      && validRequiredText(data.category, 80)
+      && validRequiredText(data.author, 100)
+
+      && validImage(data.image)
+      && validText(data.get('imageAlt', ''), 250)
+      && data.get('showImage', true) is bool
+
+      && validRequiredText(
+        data.get('country', 'Global'), 100
+      )
+
+      && validText(
+        data.get('signLanguage', 'All Sign Languages'),
+        100
+      )
+
+      && validTags(data.get('tags', []))
+      && data.get('featured', false) is bool
+
+      && validText(data.seoTitle, 70)
+      && validText(data.seoDescription, 160)
+
+      && data.status in ['draft', 'published']
+
+      && data.createdAt is timestamp
+      && data.updatedAt is timestamp
+
+      && (
+        data.status == 'draft'
+        || (
+          data.content.size() > 0
+          && data.excerpt.size() > 0
+          && (
+            !data.get('showImage', true)
+            || data.image == ''
+            || data.get('imageAlt', '').size() > 0
+          )
+        )
+      );
+    }
+
+    // ========================================
+    // EVENT ACCESSIBILITY VALIDATION
+    // ========================================
+
+    function validAccessibility(values) {
+      return values is list
+        && values.size() <= 6
+
+        && values.hasOnly([
+          'interpreters',
+          'captions',
+          'deafLed',
+          'wheelchair',
+          'visualAlerts',
+          'accessibleMaterials'
+        ])
+
+        && values.toSet().size() == values.size();
+    }
+
+    // ========================================
+    // EVENT VERIFICATION VALIDATION
+    // ========================================
+
+    function validEventVerification(data) {
+      return data.ownership in [
+        'external',
+        'community'
+      ]
+
+      && validUrl(data.sourceUrl)
+
+      && data.verificationStatus in [
+        'pending',
+        'verified',
+        'rejected'
+      ]
+
+      && (
+        (
+          data.verificationStatus == 'verified'
+          && data.sourceUrl.size() > 0
+          && data.verifiedAt is timestamp
+          && data.verifiedAt == request.time
+        )
+        || (
+          data.verificationStatus != 'verified'
+          && data.verifiedAt == null
+        )
+      )
+
+      && (
+        data.status != 'published'
+        || data.verificationStatus == 'verified'
+      );
+    }
+
+    // ========================================
+    // EVENT REGISTRATION VALIDATION
+    // ========================================
+
+    function validEventRegistration(data) {
+      return validUrl(data.registrationUrl)
+
+        && validText(data.registrationDeadline, 10)
+
+        && (
+          data.registrationDeadline == ''
+          || data.registrationDeadline.matches(
+            '^[0-9]{4}-[0-9]{2}-[0-9]{2}$'
+          )
+        )
+
+        && data.priceType in [
+          'free',
+          'paid',
+          'not-specified'
+        ]
+
+        && validText(data.priceDetails, 200);
+    }
+
+    // ========================================
+    // EVENT PUBLISHING VALIDATION
+    // ========================================
+
+    function validEventPublishing(data) {
+      return data.status != 'published'
+
+        || (
+          data.verificationStatus == 'verified'
+
+          && data.sourceUrl.size() > 0
+          && data.category.size() > 0
+          && data.excerpt.size() > 0
+          && data.content.size() > 0
+
+          && (
+            data.format == 'online'
+            || (
+              data.country.size() > 0
+              && data.country != 'Global'
+              && data.city.size() > 0
+              && data.venue.size() > 0
+            )
+          )
+
+          && (
+            data.format == 'in-person'
+            || data.onlinePlatform.size() > 0
+          )
+
+          && (
+            !data.showImage
+            || data.image == ''
+            || data.imageAlt.size() > 0
+          )
+        );
+    }
+
+    // ========================================
+    // COMPLETE EVENT VALIDATION
+    // ========================================
+
+    function validEvent(data) {
+
+      let fields = [
+        'title',
+        'slug',
+        'excerpt',
+        'content',
+        'category',
+        'organizer',
+        'format',
+        'country',
+        'city',
+        'venue',
+        'onlinePlatform',
+        'startAt',
+        'endAt',
+        'timezone',
+        'signLanguage',
+        'accessibility',
+        'accessibilityNotes',
+        'registrationUrl',
+        'registrationDeadline',
+        'priceType',
+        'priceDetails',
+        'image',
+        'imageAlt',
+        'showImage',
+        'featured',
+        'seoTitle',
+        'seoDescription',
+        'ownership',
+        'sourceUrl',
+        'verificationStatus',
+        'verifiedAt',
+        'status',
+        'createdAt',
+        'updatedAt'
+      ];
+
+      return data.keys().hasAll(fields)
+        && data.keys().hasOnly(fields)
+
+        && validRequiredText(data.title, 150)
+        && validSlug(data.slug)
+
+        && validText(data.excerpt, 500)
+        && validText(data.content, 100000)
+        && validText(data.category, 80)
+
+        && validRequiredText(data.organizer, 150)
+
+        && data.format in [
+          'online',
+          'in-person',
+          'hybrid'
+        ]
+
+        && validText(data.country, 100)
+        && validText(data.city, 100)
+        && validText(data.venue, 500)
+        && validText(data.onlinePlatform, 100)
+
+        && data.startAt is timestamp
+        && data.endAt is timestamp
+        && data.endAt > data.startAt
+
+        && validRequiredText(data.timezone, 100)
+        && validText(data.signLanguage, 100)
+
+        && validAccessibility(data.accessibility)
+
+        && validText(
+          data.accessibilityNotes, 1000
+        )
+
+        && validEventRegistration(data)
+
+        && validImage(data.image)
+        && validText(data.imageAlt, 250)
+        && data.showImage is bool
+        && data.featured is bool
+
+        && validText(data.seoTitle, 70)
+        && validText(data.seoDescription, 160)
+
+        && data.status in [
+          'draft',
+          'published',
+          'cancelled'
+        ]
+
+        && validEventVerification(data)
+        && validEventPublishing(data)
+
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // ========================================
+    // ADMIN COLLECTION
+    // ========================================
+
+    function isOwner() {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+        && get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.active == true
+        && get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.role == 'owner';
+    }
+
+    function validManagedUser(data) {
+      return data.keys().hasAll([
+          'name',
+          'email',
+          'role',
+          'active',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'name',
+          'email',
+          'role',
+          'active',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.name is string
+        && data.name.size() > 0
+        && data.name.size() <= 100
+        && data.email is string
+        && data.email.size() > 3
+        && data.email.size() <= 254
+        && data.role in ['admin', 'editor']
+        && data.active is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    match /admins/{uid} {
+
+      allow get: if request.auth != null
+        && (
+          request.auth.uid == uid
+          || isOwner()
+        );
+
+      allow list: if isOwner();
+
+      allow create: if isOwner()
+        && request.auth.uid != uid
+        && validManagedUser(request.resource.data)
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time;
+
+      allow update: if isOwner()
+        && request.auth.uid != uid
+        && resource.data.role in ['admin', 'editor']
+        && validManagedUser(request.resource.data)
+        && request.resource.data.email == resource.data.email
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.updatedAt == request.time;
+
+      allow delete: if false;
+    }
+
+    // ========================================
+    // BLOG COLLECTION
+    // ========================================
+
+    match /blogs/{blogId} {
+
+      allow read: if canManageContent();
+
+      allow create: if canManageContent()
+        && validBlog(request.resource.data)
+        && request.resource.data.slug == blogId
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time;
+
+      allow update: if canManageContent()
+        && validBlog(request.resource.data)
+        && request.resource.data.slug == blogId
+        && request.resource.data.createdAt
+          == resource.data.createdAt
+        && request.resource.data.updatedAt == request.time;
+
+      allow delete: if canManageContent();
+    }
+
+    // ========================================
+    // GLOBAL EVENTS COLLECTION
+    // ========================================
+
+    match /events/{eventId} {
+
+      allow read: if canManageContent();
+
+      allow create: if canManageContent()
+        && validEvent(request.resource.data)
+        && request.resource.data.slug == eventId
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time;
+
+      allow update: if canManageContent()
+        && validEvent(request.resource.data)
+        && request.resource.data.slug == eventId
+        && request.resource.data.createdAt
+          == resource.data.createdAt
+        && request.resource.data.updatedAt == request.time;
+
+      allow delete: if canManageContent();
+    }
+// ========================================
+// SIGN LANGUAGE VALIDATION
+// ========================================
+
+function validLanguage(data) {
+
+  let fields = [
+    'name',
+    'code',
+    'slug',
+    'country',
+    'region',
+    'flag',
+    'color',
+    'description',
+    'introduction',
+    'culture',
+    'sourceUrl',
+    'seoTitle',
+    'seoDescription',
+    'featured',
+    'status',
+    'createdAt',
+    'updatedAt'
+  ];
+
+  return data.keys().hasAll(fields)
+    && data.keys().hasOnly(fields)
+
+    && validRequiredText(data.name, 150)
+    && validRequiredText(data.code, 20)
+    && validSlug(data.slug)
+
+    && validText(data.country, 100)
+
+    && data.region in [
+      'Asia',
+      'Europe',
+      'North America',
+      'South America',
+      'Africa',
+      'Oceania',
+      'Multiple Regions'
+    ]
+
+    && validRequiredText(data.flag, 2)
+    && data.flag.matches('^[a-z]{2}$')
+
+    && data.color in [
+      'bg-violet-100 text-violet-700',
+      'bg-orange-100 text-orange-700',
+      'bg-blue-100 text-blue-700',
+      'bg-pink-100 text-pink-700',
+      'bg-green-100 text-green-700',
+      'bg-amber-100 text-amber-700',
+      'bg-teal-100 text-teal-700',
+      'bg-rose-100 text-rose-700'
+    ]
+
+    && validText(data.description, 500)
+    && validText(data.introduction, 10000)
+    && validText(data.culture, 10000)
+
+    && validUrl(data.sourceUrl)
+
+    && (
+      data.sourceUrl == ''
+      || data.sourceUrl.matches(
+        '^https://[^/@\\s?#]+([/?#][^\\s]*)?$'
+      )
+    )
+
+    && validText(data.seoTitle, 70)
+    && validText(data.seoDescription, 160)
+
+    && data.featured is bool
+
+    && data.status in [
+      'draft',
+      'published'
+    ]
+
+    && data.createdAt is timestamp
+    && data.updatedAt is timestamp
+
+    && validLanguagePublishing(data);
+}
+
+
+// ========================================
+// LANGUAGE PUBLISHING VALIDATION
+// ========================================
+
+function validLanguagePublishing(data) {
+
+  return data.status == 'draft'
+
+    || (
+
+      validRequiredText(data.country, 100)
+
+      && validRequiredText(
+        data.description, 500
+      )
+
+      && validRequiredText(
+        data.introduction, 10000
+      )
+
+      && validRequiredText(
+        data.culture, 10000
+      )
+
+      && validRequiredText(
+        data.sourceUrl, 2048
+      )
+
+    );
+}
+
+
+// ========================================
+// SIGN LANGUAGES COLLECTION
+// ========================================
+
+match /languages/{languageId} {
+
+  allow read: if canManageContent();
+
+  allow create: if canManageContent()
+
+    && validLanguage(request.resource.data)
+
+    && request.resource.data.slug == languageId
+
+    && request.resource.data.createdAt
+      == request.time
+
+    && request.resource.data.updatedAt
+      == request.time;
+
+  allow update: if canManageContent()
+
+    && validLanguage(request.resource.data)
+
+    && request.resource.data.slug == languageId
+
+    && request.resource.data.createdAt
+      == resource.data.createdAt
+
+    && request.resource.data.updatedAt
+      == request.time;
+
+  allow delete: if canManageContent();
+}
+// ========================================
+// TEAM MEMBER IMAGE VALIDATION
+// ========================================
+
+function validTeamImage(value) {
+  return validText(value, 500)
+    && (
+      value == ''
+      || value.matches(
+        '^/images/team/[a-zA-Z0-9_-]+\\.(webp|jpg|jpeg|png|avif)$'
+      )
+    );
+}
+
+// ========================================
+// TEAM SOCIAL URL VALIDATION
+// ========================================
+
+function validTeamUrl(value) {
+  return validUrl(value)
+    && (
+      value == ''
+      || value.matches(
+        '^https://[^/@\\s?#]+([/?#][^\\s]*)?$'
+      )
+    );
+}
+
+// ========================================
+// TEAM ROLE VALIDATION
+// ========================================
+
+function validTeamRole(value) {
+  return value in [
+    'Founder',
+    'Co-Founder',
+    'Community Manager',
+    'Administrator',
+    'Moderator',
+    'Developer',
+    'Designer',
+    'Content Creator',
+    'Sign Language Educator',
+    'Volunteer',
+    'Team Member'
+  ];
+}
+
+// ========================================
+// TEAM PUBLISHING VALIDATION
+// ========================================
+
+function validTeamPublishing(data) {
+  return data.status == 'draft'
+    || (
+      data.status == 'published'
+      && data.consent == true
+      && data.description.size() > 0
+      && !data.name.matches(
+        '(?i)^\\s*member name\\s*$'
+      )
+    );
+}
+
+// ========================================
+// COMPLETE TEAM MEMBER VALIDATION
+// ========================================
+
+function validTeamMember(data) {
+
+  let fields = [
+    'name',
+    'role',
+    'country',
+    'flag',
+    'image',
+    'description',
+    'signLanguage',
+    'website',
+    'instagram',
+    'linkedin',
+    'youtube',
+    'displayOrder',
+    'featured',
+    'consent',
+    'status',
+    'createdAt',
+    'updatedAt'
+  ];
+
+  return data.keys().hasAll(fields)
+    && data.keys().hasOnly(fields)
+
+    && validRequiredText(data.name, 100)
+    && data.name.matches('.*\\S.*')
+
+    && validTeamRole(data.role)
+
+    && validRequiredText(data.country, 100)
+
+    && validText(data.flag, 2)
+    && data.flag.matches('^[a-z]{2}$')
+
+    && validTeamImage(data.image)
+
+    && validText(data.description, 2000)
+    && validText(data.signLanguage, 150)
+
+    && validTeamUrl(data.website)
+    && validTeamUrl(data.instagram)
+    && validTeamUrl(data.linkedin)
+    && validTeamUrl(data.youtube)
+
+    && data.displayOrder is int
+    && data.displayOrder >= 0
+    && data.displayOrder <= 9999
+
+    && data.featured is bool
+    && data.consent is bool
+
+    && data.status in [
+      'draft',
+      'published'
+    ]
+
+    && validTeamPublishing(data)
+
+    && data.createdAt is timestamp
+    && data.updatedAt is timestamp;
+}
+
+// ========================================
+// TEAM MEMBERS COLLECTION
+// ========================================
+
+match /teamMembers/{memberId} {
+
+  allow read: if isAdmin();
+
+  allow create: if isAdmin()
+    && validTeamMember(request.resource.data)
+    && request.resource.data.createdAt
+      == request.time
+    && request.resource.data.updatedAt
+      == request.time;
+
+  allow update: if isAdmin()
+    && validTeamMember(request.resource.data)
+    && request.resource.data.createdAt
+      == resource.data.createdAt
+    && request.resource.data.updatedAt
+      == request.time;
+
+  allow delete: if isAdmin();
+}
+// ========================================
+// COMMUNITY LINKS VALIDATION
+// ========================================
+
+function validCommunityPlatform(item, pattern) {
+
+  return item is map
+
+    && item.keys().hasAll([
+      'url',
+      'enabled'
+    ])
+
+    && item.keys().hasOnly([
+      'url',
+      'enabled'
+    ])
+
+    && item.url is string
+    && item.url.size() <= 2048
+
+    && item.enabled is bool
+
+    && (
+      item.url == ''
+      || item.url.matches(pattern)
+    )
+
+    && (
+      item.enabled == false
+      || item.url.size() > 0
+    );
+}
+
+function validCommunityLinks(data) {
+
+  let fields = [
+    'discord',
+    'telegram',
+    'whatsapp',
+    'instagram',
+    'youtube',
+    'facebook',
+    'updatedAt'
+  ];
+
+  return data.keys().hasAll(fields)
+    && data.keys().hasOnly(fields)
+
+    // Discord
+
+    && validCommunityPlatform(
+      data.discord,
+      '^https://(discord\\.gg/|discord\\.com/invite/)[a-zA-Z0-9_-]+/?([?#][^\\s]*)?$'
+    )
+
+    // Telegram
+
+    && validCommunityPlatform(
+      data.telegram,
+      '^https://t\\.me/[^/\\s?#][^\\s]*$'
+    )
+
+    // WhatsApp
+
+    && validCommunityPlatform(
+      data.whatsapp,
+      '^https://(chat\\.whatsapp\\.com/|(www\\.)?whatsapp\\.com/channel/)[a-zA-Z0-9_-]+/?([?#][^\\s]*)?$'
+    )
+
+    // Instagram
+
+    && validCommunityPlatform(
+      data.instagram,
+      '^https://(www\\.)?instagram\\.com/[^/\\s?#][^\\s]*$'
+    )
+
+    // YouTube
+
+    && validCommunityPlatform(
+      data.youtube,
+      '^https://(www\\.)?youtube\\.com/[^/\\s?#][^\\s]*$'
+    )
+
+    // Facebook
+
+    && validCommunityPlatform(
+      data.facebook,
+      '^https://(www\\.)?facebook\\.com/[^/\\s?#][^\\s]*$'
+    )
+
+    && data.updatedAt is timestamp;
+}
+
+// ========================================
+// COMMUNITY LINKS SETTINGS DOCUMENT
+// ========================================
+
+match /settings/communityLinks {
+
+  allow get: if isAdmin();
+
+  allow create, update: if isAdmin()
+
+    && validCommunityLinks(
+      request.resource.data
+    )
+
+    && request.resource.data.updatedAt
+      == request.time;
+
+  allow list, delete: if false;
+}
+    // ========================================
+    // DEFAULT DENY - ALL OTHER COLLECTIONS
+    // ========================================
+
+    
+// ========================================
+// SEO SETTINGS DOCUMENT
+// ========================================
+
+match /settings/seo {
+
+  allow get: if isAdmin();
+
+  allow create, update: if isAdmin()
+    && validSeo(request.resource.data);
+
+  allow list, delete: if false;
+
+}
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+  }
+}
+

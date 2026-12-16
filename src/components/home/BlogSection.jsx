@@ -1,4 +1,5 @@
-﻿
+import { blogs } from '../../data/blogs'
+
 import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import {
@@ -11,38 +12,19 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
 gsap.registerPlugin(ScrollTrigger)
 
-const articles = [
-  {
-    id: 1, slug: 'understanding-deaf-culture',
-    category: 'Deaf Culture',
-    title: 'Understanding Deaf culture',
-    description:
-      'Discover the rich identity, traditions and experiences that make Deaf culture unique.',
-    image: '/images/blog/deaf-culture.webp',
-    alt: 'Community members communicating in sign language',
-    color: 'bg-violet-100 text-violet-700',
-  },
-  {
-    id: 2, slug: 'your-first-steps-into-signing',
-    category: 'Sign Language',
-    title: 'Your first steps into signing',
-    description:
-      'Explore how to begin learning sign language and build confidence in visual communication.',
-    image: '/images/blog/learn-sign-language.webp',
-    alt: 'A person practising sign language',
-    color: 'bg-blue-100 text-blue-700',
-  },
-  {
-    id: 3, slug: 'connecting-beyond-borders',
-    category: 'Community',
-    title: 'Connecting beyond borders',
-    description:
-      'Discover how communities bring people together across different languages and cultures.',
-    image: '/images/blog/global-community.webp',
-    alt: 'Friends spending time together at a community gathering',
-    color: 'bg-orange-100 text-orange-700',
-  },
-]
+const categoryColors = {
+  'Deaf Culture': 'bg-violet-100 text-violet-700',
+  'Sign Language': 'bg-blue-100 text-blue-700',
+  Community: 'bg-emerald-100 text-emerald-700',
+  Accessibility: 'bg-orange-100 text-orange-700',
+}
+
+const articles = blogs.slice(0, 3).map(blog => ({
+  ...blog,
+  alt: blog.imageAlt || '',
+  color: categoryColors[blog.category] ||
+    'bg-slate-100 text-slate-700',
+}))
 
 function BlogSection() {
   const sectionRef = useRef(null)
@@ -163,7 +145,7 @@ function BlogSection() {
                 </div>
 
                 <img
-                  src={article.image}
+                  src={article.image || undefined}
                   alt={article.alt}
                   width={800}
                   height={500}
