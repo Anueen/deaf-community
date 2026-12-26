@@ -1,4 +1,4 @@
-﻿import { hasPermission } from "../config/permissions";
+import { hasPermission } from "../config/permissions";
 
 import {
   prepareBlogExport,
@@ -21,11 +21,6 @@ import {
 } from "./teamExportService";
 
 import {
-  prepareCommunityExport,
-  downloadCommunityExport,
-} from "./communityExportService";
-
-import {
   prepareSeoExport,
   downloadSeoExport,
 } from "./seoExportService";
@@ -46,10 +41,6 @@ const exporters = {
   team: {
     prepare: prepareTeamExport,
     download: downloadTeamExport,
-  },
-  community: {
-    prepare: prepareCommunityExport,
-    download: downloadCommunityExport,
   },
   seo: {
     prepare: prepareSeoExport,

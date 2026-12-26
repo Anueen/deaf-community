@@ -973,6 +973,53 @@ function validCommunityLinks(data) {
 // COMMUNITY LINKS SETTINGS DOCUMENT
 // ========================================
 
+function publicCommunityMatches(data, settings, platform) {
+  return data[platform] == (
+    settings[platform].enabled
+      ? settings[platform].url
+      : ''
+  );
+}
+
+match /publicContent/communityLinks {
+
+  allow get: if true;
+
+  allow create, update: if isAdmin()
+    && validPublicCommunityLinks(request.resource.data);
+
+  allow list, delete: if false;
+}
+
+function validPublicCommunityLinks(data) {
+
+  let settings = getAfter(
+    /databases/$(database)/documents/settings/communityLinks
+  ).data;
+
+  let fields = [
+    'discord',
+    'telegram',
+    'whatsapp',
+    'instagram',
+    'youtube',
+    'facebook',
+    'updatedAt'
+  ];
+
+  return data.keys().hasAll(fields)
+    && data.keys().hasOnly(fields)
+
+    && settings.updatedAt == request.time
+    && data.updatedAt == request.time
+    && publicCommunityMatches(data, settings, 'discord')
+    && publicCommunityMatches(data, settings, 'telegram')
+    && publicCommunityMatches(data, settings, 'whatsapp')
+    && publicCommunityMatches(data, settings, 'instagram')
+    && publicCommunityMatches(data, settings, 'youtube')
+    && publicCommunityMatches(data, settings, 'facebook');
+}
+
 match /settings/communityLinks {
 
   allow get: if isAdmin();
@@ -984,7 +1031,13 @@ match /settings/communityLinks {
     )
 
     && request.resource.data.updatedAt
-      == request.time;
+      == request.time
+
+    && validPublicCommunityLinks(
+      getAfter(
+        /databases/$(database)/documents/publicContent/communityLinks
+      ).data
+    );
 
   allow list, delete: if false;
 }

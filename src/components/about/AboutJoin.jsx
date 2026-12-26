@@ -1,12 +1,10 @@
-﻿import {
+import {
   HiOutlineGlobeAlt,
   HiOutlineArrowUpRight,
   HiOutlineHeart,
 } from 'react-icons/hi2'
 
-import {
-  getActiveCommunityPlatforms,
-} from '../../utils/communityUtils'
+import { useCommunity } from '../../hooks/useCommunity'
 
 import {
   communityIcons,
@@ -14,7 +12,7 @@ import {
 
 function AboutJoin() {
 
-  const platforms = getActiveCommunityPlatforms()
+  const { platforms } = useCommunity()
 
   return (
     <section className="bg-white px-5 py-16 sm:px-8 lg:py-24">

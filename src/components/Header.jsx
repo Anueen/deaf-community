@@ -1,4 +1,4 @@
-﻿import { getCommunityLink } from '../utils/communityUtils'
+import { useCommunity } from '../hooks/useCommunity'
 
 import { useState, useEffect, useRef } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
@@ -23,6 +23,7 @@ const links = [
 ]
 
 function DiscordButton({ mobile = false }) {
+  const { getLink } = useCommunity()
   const className = `
     inline-flex items-center justify-center gap-2
     rounded-full bg-[#11101e] px-5 py-3
@@ -34,7 +35,7 @@ function DiscordButton({ mobile = false }) {
     ${mobile ? 'w-full' : ''}
   `
 
-  if (!getCommunityLink('discord')) {
+  if (!getLink('discord')) {
     return (
       <span
         title="Discord invitation coming soon"
@@ -49,7 +50,7 @@ function DiscordButton({ mobile = false }) {
 
   return (
     <a
-      href={getCommunityLink('discord')}
+      href={getLink('discord')}
       target="_blank"
       rel="noopener noreferrer"
       className={className}

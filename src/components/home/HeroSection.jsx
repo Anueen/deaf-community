@@ -1,4 +1,4 @@
-﻿import { getCommunityLink } from '../../utils/communityUtils'
+import { useCommunity } from '../../hooks/useCommunity'
 import { getFeaturedLanguages } from '../../utils/languageUtils'
 
 import { useState } from 'react'
@@ -19,6 +19,7 @@ const languages = getFeaturedLanguages(4).map(language => ({
 }))
 
 function HeroSection() {
+    const { getLink } = useCommunity()
     const [imageError, setImageError] = useState(false)
 
 
@@ -136,9 +137,9 @@ function HeroSection() {
                                 />
                             </Link>
 
-                            {getCommunityLink('discord') ? (
+                            {getLink('discord') ? (
                                 <a
-                                    href={getCommunityLink('discord')}
+                                    href={getLink('discord')}
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className="inline-flex items-center justify-center gap-3 rounded-full bg-[#4752C4] px-7 py-4 text-sm font-bold text-white transition-colors hover:bg-[#4752C4]"

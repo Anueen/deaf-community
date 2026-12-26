@@ -1,4 +1,3 @@
-﻿import CommunityExport from '../components/publishing/CommunityExport'
 import {
   useEffect,
   useState,
@@ -199,7 +198,7 @@ export default function Community() {
       setSavedLinks(structuredClone(saved))
 
       setMessage(
-        'Community links saved successfully.'
+        'Community links saved and published successfully.'
       )
 
     } catch (error) {
@@ -468,11 +467,7 @@ export default function Community() {
 
       )}
 
-      {!loading && savedLinks !== null && (
-        <CommunityExport
-          disabled={dirty || saving}
-        />
-      )}
+      
 
       {/* Publishing Information */}
 
@@ -486,14 +481,11 @@ export default function Community() {
         <div>
 
           <h2 className="font-bold text-violet-900">
-            Secure Publishing
+            Real-Time Publishing
           </h2>
 
           <p className="mt-2 text-sm leading-6 text-violet-700">
-            Community settings are stored privately in Firebase.
-            Only enabled links will be included in the public
-            website export. Saving settings does not automatically
-            update the live website.
+            Community settings are stored privately in Firebase. Only enabled links are synchronized with the public website. No manual export, import or redeployment is required.
           </p>
 
         </div>

@@ -1,13 +1,10 @@
-﻿import {
+import {
   HiOutlineArrowUpRight,
   HiOutlineUserGroup,
   HiOutlineHeart,
 } from 'react-icons/hi2'
 
-import {
-  getPrimaryCommunity,
-  getSecondaryCommunities,
-} from '../../utils/communityUtils'
+import { useCommunity } from '../../hooks/useCommunity'
 
 import {
   communityIcons,
@@ -15,9 +12,7 @@ import {
 
 function CommunitySection() {
 
-  const primary = getPrimaryCommunity()
-
-  const secondary = getSecondaryCommunities()
+  const { primary, secondary } = useCommunity()
 
   const PrimaryIcon = primary
     ? communityIcons[primary.id]

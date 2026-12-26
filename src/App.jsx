@@ -1,4 +1,5 @@
-﻿import EventDetails from './pages/EventDetails'
+import CommunityProvider from './context/CommunityProvider'
+import EventDetails from './pages/EventDetails'
 import Events from './pages/Events'
 import { Routes, Route } from 'react-router-dom'
 
@@ -17,6 +18,7 @@ import NotFound from './pages/NotFound'
 
 function App() {
   return (
+    <CommunityProvider>
     <div className="flex min-h-screen flex-col">
       <SkipLink />
       <ScrollToTop />
@@ -41,7 +43,7 @@ function App() {
       </main>
 
       <Footer />
-    </div>
+    </div></CommunityProvider>
   )
 }
 

@@ -59,7 +59,7 @@ export default {
           'https://firestore.googleapis.com',
           'https://www.googleapis.com'
         ].join(' ')
-      : "'self'"
+      : "'self' https://firestore.googleapis.com"
 
     const contentSecurityPolicy = [
       "default-src 'self'",

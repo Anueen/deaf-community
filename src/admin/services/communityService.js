@@ -1,7 +1,7 @@
-﻿import {
+import {
   doc,
   getDocFromServer,
-  setDoc,
+  writeBatch,
   serverTimestamp,
 } from 'firebase/firestore'
 
@@ -91,10 +91,34 @@ export async function saveCommunityLinks(data) {
 
   const links = prepareCommunityLinks(data)
 
-  await setDoc(communityRef, {
+  const publicLinks = Object.fromEntries(
+    communityPlatforms.map(platform => [
+      platform.id,
+      links[platform.id].enabled
+        ? links[platform.id].url
+        : '',
+    ])
+  )
+
+  const publicRef = doc(
+    db,
+    'publicContent',
+    'communityLinks'
+  )
+
+  const batch = writeBatch(db)
+
+  batch.set(communityRef, {
     ...links,
     updatedAt: serverTimestamp(),
   })
+
+  batch.set(publicRef, {
+    ...publicLinks,
+    updatedAt: serverTimestamp(),
+  })
+
+  await batch.commit()
 
   return links
 }

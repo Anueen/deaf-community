@@ -1,4 +1,4 @@
-import { getActiveCommunityPlatforms } from '../utils/communityUtils'
+import { useCommunity } from '../hooks/useCommunity'
 import { communityIcons } from './community/communityIcons'
 
 
@@ -24,15 +24,18 @@ const links = [
     { name: 'About', path: '/about' },
 ]
 
-const socials = getActiveCommunityPlatforms().map(platform => ({
+
+
+const currentYear = new Date().getFullYear()
+
+function Footer() {
+    const { platforms } = useCommunity()
+    const socials = platforms.map(platform => ({
     name: platform.name,
     icon: communityIcons[platform.id],
     url: platform.url,
 }))
 
-const currentYear = new Date().getFullYear()
-
-function Footer() {
     const footerRef = useRef(null)
 
     useEffect(() => {
@@ -235,7 +238,7 @@ function Footer() {
           justify-between gap-5 pt-8 md:flex-row"
                 >
                     <p className="text-center text-xs text-slate-300">
-                        Â© {currentYear} Deaf Community.
+                        Ã‚Â© {currentYear} Deaf Community.
                         All rights reserved.
                     </p>
 
@@ -262,7 +265,7 @@ function Footer() {
                 </div>
 
                 <p className="mt-8 text-center text-xs text-violet-300/80">
-                    Made with â™¡ for the global Deaf community.
+                    Made with Ã¢â„¢Â¡ for the global Deaf community.
                 </p>
 
             </div>

@@ -1,4 +1,4 @@
-﻿import { getCommunityLink } from '../../utils/communityUtils'
+import { useCommunity } from '../../hooks/useCommunity'
 
 import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
@@ -16,8 +16,8 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
 gsap.registerPlugin(ScrollTrigger)
 
-// Add your actual Discord invitation URL
-const discordUrl = getCommunityLink('discord')
+
+
 const features = [
   {
     icon: HiOutlineGlobeAlt,
@@ -34,6 +34,8 @@ const features = [
 ]
 
 function JoinSection() {
+  const { getLink } = useCommunity()
+  const discordUrl = getLink('discord')
   const sectionRef = useRef(null)
 
   useEffect(() => {

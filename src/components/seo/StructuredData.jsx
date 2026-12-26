@@ -1,7 +1,8 @@
-﻿import { siteConfig } from '../../data/siteConfig'
-import { communityLinks } from '../../data/communityLinks'
+import { siteConfig } from '../../data/siteConfig'
+import { useCommunity } from '../../hooks/useCommunity'
 
 function StructuredData({ blog = null }) {
+  const { links } = useCommunity()
   const baseUrl = siteConfig.url.trim().replace(/\/+$/, '')
 
   if (!baseUrl) return null
@@ -14,7 +15,7 @@ function StructuredData({ blog = null }) {
     name: siteConfig.name,
     url: baseUrl,
     description: siteConfig.description,
-    sameAs: Object.values(communityLinks).filter(Boolean),
+    sameAs: Object.values(links).filter(Boolean),
   }
 
   const website = {

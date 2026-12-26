@@ -4,7 +4,6 @@ import { languageDetails } from '../src/data/languageDetails.js'
 import { learningResources } from '../src/data/learningResources.js'
 import { blogs, blogCategories } from '../src/data/blogs.js'
 import { blogContent } from '../src/data/blogContent.js'
-import { communityLinks } from '../src/data/communityLinks.js'
 import { siteConfig } from '../src/data/siteConfig.js'
 import { team } from '../src/data/team.js'
 
@@ -139,15 +138,7 @@ for (const member of team) {
   }
 }
 
-console.log('\n--- COMMUNITY LINKS ---')
-
-for (const [platform, url] of Object.entries(communityLinks)) {
-  if (!url) {
-    warn(`${platform}: invitation not configured`)
-  } else {
-    check(validUrl(url), `${platform}: HTTPS invitation`)
-  }
-}
+console.log('Community Links: managed dynamically through Firestore')
 
 console.log('\n--- SITE CONFIGURATION ---')
 

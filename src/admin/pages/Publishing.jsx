@@ -8,7 +8,6 @@ import {
   FiCalendar,
   FiGlobe,
   FiUsers,
-  FiLink,
   FiSearch,
   FiArrowRight,
   FiCheckCircle,
@@ -61,16 +60,6 @@ const modules = [
     ready: true,
     command: "npm run cms:team",
     filename: "team-export.json",
-  },
-  {
-    title: "Community Links",
-    icon: FiLink,
-    path: "/community",
-    permission: "community",
-    description: "Export active community platforms.",
-    ready: true,
-    command: "npm run cms:community",
-    filename: "community-links-export.json",
   },
   {
     title: "SEO Settings",
@@ -172,9 +161,7 @@ export default function Publishing() {
           </p>
 
           <p className="mt-1 leading-relaxed">
-            Saving content in Firebase does not automatically
-            update the public website. Export, import and deploy
-            approved content to publish changes.
+            Community Links update automatically through Firebase. Other content modules require export, import and deployment.
           </p>
         </div>
 
@@ -194,7 +181,7 @@ export default function Publishing() {
       <div className="grid gap-4 sm:grid-cols-3">
 
         {[
-          ["Content Modules", visibleModules.length],
+          ["Manual Publishing Modules", visibleModules.length],
           ["Export Modules Available", readyCount],
           ["Checklist Progress", `${progress}%`],
         ].map(([label, value]) => (
